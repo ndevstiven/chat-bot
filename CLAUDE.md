@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-**Avyro** — multi-tenant SaaS for AI-powered customer support chat. Target: gaming/lottery companies. Core channel: embeddable Preact widget. WhatsApp integration deferred to v2.
+**Avyro** — multi-tenant SaaS for AI-powered customer support chat. Current production client: **Apostala Paraguay** (gaming/lottery). Core channel: embeddable Preact widget. WhatsApp integration deferred to v2.
+
+The worker's router phase and intent→flow mapping are hardcoded for Apostala Paraguay (intents: `cuenta_acceso`, `cuenta_bloqueada`, `premio_ticket`, `premio_no_pagado`, `punto_venta`, `anulacion`, `asesor_humano`, `sin_clasificar`, `saludo`, `otro`). Products enabled phase 1: Megaloto, Quiniela. Deportivas disabled.
 
 ## Commands
 
@@ -13,6 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 make up               # Build & start all services, wait for API health, then migrate + seed
 make down             # Stop stack
+make hosts            # Print /etc/hosts entries for Traefik (prod domains)
 make infra            # Start only postgres, redis, qdrant, minio, traefik
 make logs svc=api     # Tail a service's logs
 make ps               # List services
@@ -203,6 +206,14 @@ Worker job payload: `{ tenantId, conversationId, messageId, content }` on queue 
 
 **`@avyro/tools-sdk`** — Zod schemas + LLM adapters. Available tools: `get_customer`, `get_ticket_status`, `get_recent_messages`, `assign_manual_review`, `create_zendesk_ticket`, `update_zendesk_ticket`, `register_pos_incident`. Adapters strip `additionalProperties` for Gemini compatibility. Parsers: `parseToolInput<T>()`, `parseToolOutput<T>()`.
 
+### AI Flows system
+
+Conversation flows are markdown files in `apps/api/src/modules/ai/flows/` organized by category (`account/`, `betting/`, `payments/`, `prizes/`, `pos/`, `support/`, `cancellations/`). The canonical list is `FLOW_MAP` in `apps/api/src/modules/ai/config/flow-map.ts`.
+
+Flows can be overridden per-tenant via the `FlowVersion` DB model (draft → published → archived lifecycle). Resolution priority: published DB version for tenant → fallback to `.md` file. The worker fetches the resolved content via `GET /api/v1/internal/flows/:key?tenant=<tenantId>` (secret-authenticated).
+
+The router selects a `flowTarget` key (e.g. `prize_validation`, `account_blocked`) which the worker injects into the support agent's system prompt. Tenant admins can author custom flow versions through the dashboard (`flujos-ia` route) using `POST /api/v1/ai/flows/:key/versions` + publish action.
+
 ### Worker architecture
 
 Core files in `apps/worker/src/`:
@@ -214,6 +225,8 @@ Core files in `apps/worker/src/`:
 - `config.ts` — Configuration from env
 
 Worker exposes `/health` and `/ready` HTTP endpoints (`health.ts`) and handles graceful shutdown on SIGTERM/SIGINT. Uses pino for structured logging.
+
+**Tool security invariant**: tools in `CONVERSATION_SCOPED_TOOLS` (`get_recent_messages`, `assign_manual_review`, `create_zendesk_ticket`, `update_zendesk_ticket`, `register_pos_incident`) always have `conversationId` forcibly overwritten from the job payload before calling the API — the LLM's `conversationId` argument is never trusted to prevent hallucinated or cross-tenant IDs.
 
 ### Key Prisma models
 
@@ -269,7 +282,23 @@ DEFAULT_MANUAL_REVIEW_THRESHOLD  # default: 0.65 (escalation confidence threshol
 ALWAYS_ESCALATE_KEYWORDS     # comma-separated; default includes "legal,refund,fraude"
 ```
 
-Copy `.env.example` → `.env` before first run.
+Copy `.env.example` → `.env` before first run. Use `127.0.0.1` (not `localhost`) for local service URLs if you have IPv6 conflicts with other Node processes.
+
+## Conventions
+
+### Commits
+
+Follow Conventional Commits with workspace scopes:
+```
+feat(api): add widget endpoints
+fix(web): wrap login suspense
+chore(prisma): add FlowVersion migration
+```
+Valid scopes: `api`, `web`, `widget`, `worker`, `tools-sdk`, `prisma`, `infra`, `docs`.
+
+### Pull requests
+
+PR body must include: summary, tests run, environment or migration notes, screenshots for UI changes (dashboard/widget), and a callout for any new secrets or `.env` changes.
 
 ## Infrastructure notes
 
