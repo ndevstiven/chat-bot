@@ -1,0 +1,12 @@
+# Dynamic routing for dev. Hosts are mapped via /etc/hosts:
+#   127.0.0.1 admin.avyro.local api.avyro.local widget.avyro.local traefik.avyro.local
+http:
+  middlewares:
+    secure-headers:
+      headers:
+        frameDeny: false
+        contentTypeNosniff: true
+        browserXssFilter: true
+        referrerPolicy: "strict-origin-when-cross-origin"
+        stsSeconds: 31536000
+        stsIncludeSubdomains: true

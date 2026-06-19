@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#bec6e0",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#fcf8fa",
+                    "outline-variant": "#c6c6cd",
+                    "surface": "#fcf8fa",
+                    "surface-tint": "#565e74",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#271901",
+                    "on-surface": "#1b1b1d",
+                    "surface-dim": "#dcd9db",
+                    "outline": "#76777d",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "primary": "#000000",
+                    "secondary-fixed": "#dbe1ff",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#dae2fd",
+                    "inverse-on-surface": "#f3f0f2",
+                    "on-secondary-fixed": "#00174b",
+                    "on-background": "#1b1b1d",
+                    "surface-variant": "#e4e2e4",
+                    "on-primary-container": "#7c839b",
+                    "surface-container-high": "#eae7e9",
+                    "secondary-container": "#316bf3",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#303032",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "surface-bright": "#fcf8fa",
+                    "on-tertiary-container": "#98805d",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "primary-container": "#131b2e",
+                    "surface-container-low": "#f6f3f5",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#131b2e",
+                    "secondary": "#0051d5",
+                    "tertiary": "#000000",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-secondary-container": "#fefcff",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#45464d",
+                    "tertiary-container": "#271901",
+                    "tertiary-fixed": "#fcdeb5",
+                    "surface-container-highest": "#e4e2e4",
+                    "surface-container": "#f0edef",
+                    "on-tertiary-fixed-variant": "#574425"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "margin-mobile": "16px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "margin-desktop": "32px",
+                    "xs": "4px",
+                    "base": "4px",
+                    "gutter": "16px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "title-lg": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "title-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Side Navigation Shell -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 overflow-y-auto bg-surface border-r border-outline-variant flex flex-col py-md z-40">
+<div class="px-lg mb-xl flex items-center gap-sm">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[20px]" data-icon="hub">hub</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface">BHEEX AI</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Customer Ops Hub</p>
+</div>
+</div>
+<nav class="flex-1 space-y-xs px-md">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center gap-md px-md py-sm rounded transition-colors hover:bg-surface-container-low text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded transition-colors hover:bg-surface-container-low text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="forum">forum</span>
+<span class="text-label-md font-label-md">Conversations</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded transition-colors hover:bg-surface-container-low text-secondary font-bold border-r-2 border-secondary bg-surface-container-low" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="person_search">person_search</span>
+<span class="text-label-md font-label-md">Contacts</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded transition-colors hover:bg-surface-container-low text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="confirmation_number">confirmation_number</span>
+<span class="text-label-md font-label-md">Tickets</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded transition-colors hover:bg-surface-container-low text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="history">history</span>
+<span class="text-label-md font-label-md">History</span>
+</a>
+<div class="pt-md pb-xs px-md text-label-sm font-label-sm uppercase tracking-widest text-outline">Marketing</div>
+<a class="flex items-center gap-md px-md py-sm rounded transition-colors hover:bg-surface-container-low text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="group_work">group_work</span>
+<span class="text-label-md font-label-md">Segments</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded transition-colors hover:bg-surface-container-low text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="campaign">campaign</span>
+<span class="text-label-md font-label-md">Campaigns</span>
+</a>
+<div class="pt-md pb-xs px-md text-label-sm font-label-sm uppercase tracking-widest text-outline">Analytics</div>
+<a class="flex items-center gap-md px-md py-sm rounded transition-colors hover:bg-surface-container-low text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded transition-colors hover:bg-surface-container-low text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="monitoring">monitoring</span>
+<span class="text-label-md font-label-md">Metrics</span>
+</a>
+</nav>
+</aside>
+<!-- Top App Bar Shell -->
+<header class="h-[72px] w-[calc(100%-280px)] ml-[280px] sticky top-0 bg-surface border-b border-outline-variant flex items-center justify-between px-lg z-30">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-sm pl-xl pr-md text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="Search contacts, documents, or IDs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-sm bg-surface-container-low px-md py-xs rounded border border-outline-variant">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-label-md font-label-md text-on-surface">Live Channels: Active</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-xs"></div>
+<button class="flex items-center gap-sm pl-sm pr-xs py-xs rounded-full hover:bg-surface-container-low transition-colors">
+<img alt="Profile" class="w-8 h-8 rounded-full" data-alt="A professional headshot of a corporate manager in a high-tech office environment. The person is wearing a dark navy blazer and has a confident, friendly expression. The background is a soft-focus modern office with glass partitions and subtle warm lighting, conveying an atmosphere of expertise and reliability in a professional AI operations hub." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAik8Mgb0vwfR65Lx8AZSEe4sCAIhxdEnlZyox6f3Y1JB85zIgsLOHqoHL4dtOb52flcmAg9HdX5hoSEXSog-iH_aRQtcOi-N6aw364Snj4a4F3YFwf_-h4NPDPa-5CzTZ2ruwYT1A7xYJJM6q-EC4iGVmI8-xm1qzpSm0UhyVHjVqh4L98tiFZla0Dmt1aXc66SxCqKkiY1uwYm5l0fgRCsBleIzt2572AP9ge7fWJ3MGWBjvJusQmv3lJ83Tw2uYIDUiy6d1XjEU"/>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[280px] p-xl min-h-[calc(100vh-72px)] bg-background">
+<!-- Header Actions Row -->
+<div class="flex items-center justify-between mb-xl">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Contacts Directory</h2>
+<p class="text-body-md text-on-surface-variant mt-xs">Manage and monitor customer identities and product interactions.</p>
+</div>
+<div class="flex items-center gap-md">
+<button class="flex items-center gap-sm px-lg py-sm bg-surface border border-outline-variant text-on-surface font-title-md rounded-lg hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="upload">upload</span>
+                    Import CSV
+                </button>
+<button class="flex items-center gap-sm px-lg py-sm bg-surface border border-outline-variant text-on-surface font-title-md rounded-lg hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+                    Export
+                </button>
+<button class="flex items-center gap-sm px-xl py-sm bg-secondary text-on-secondary font-title-md rounded-lg hover:opacity-90 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+                    Create Contact
+                </button>
+</div>
+</div>
+<!-- Filter Bar -->
+<div class="bg-surface border border-outline-variant rounded-xl p-md mb-lg flex flex-wrap items-center gap-md">
+<div class="flex items-center gap-sm border-r border-outline-variant pr-md">
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="filter_list">filter_list</span>
+<span class="text-label-md font-label-md text-on-surface-variant uppercase">Quick Filters</span>
+</div>
+<div class="flex items-center gap-xs bg-surface-container px-sm py-xs rounded border border-outline-variant cursor-pointer hover:border-secondary transition-colors">
+<span class="text-label-md font-label-md">Status: Verified</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="close">close</span>
+</div>
+<div class="flex items-center gap-xs bg-surface-container-low px-sm py-xs rounded border border-outline-variant cursor-pointer hover:border-secondary transition-colors">
+<span class="text-label-md font-label-md">Affinity: High</span>
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</div>
+<div class="flex items-center gap-xs bg-surface-container-low px-sm py-xs rounded border border-outline-variant cursor-pointer hover:border-secondary transition-colors">
+<span class="text-label-md font-label-md">Channel: WhatsApp</span>
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</div>
+<div class="h-6 w-[1px] bg-outline-variant mx-xs"></div>
+<button class="text-secondary text-label-md font-label-md hover:underline">+ Add Filter</button>
+<button class="text-on-surface-variant text-label-md font-label-md hover:underline ml-auto">Clear All</button>
+</div>
+<!-- Data Table Section -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-lg py-md text-label-md font-label-md text-on-surface-variant uppercase tracking-wider w-12">
+<input class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+</th>
+<th class="px-lg py-md text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Name &amp; ID</th>
+<th class="px-lg py-md text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">ID Document</th>
+<th class="px-lg py-md text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Phone</th>
+<th class="px-lg py-md text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Channel</th>
+<th class="px-lg py-md text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-lg py-md text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Affinity</th>
+<th class="px-lg py-md text-label-md font-label-md text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-lg py-md">
+<input class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-title-md">
+                                        JD
+                                    </div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">John Doe</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">USR-88291-LX</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<p class="text-body-md text-on-surface font-mono">DNI-10293847</p>
+</td>
+<td class="px-lg py-md">
+<p class="text-body-md text-on-surface">+595 981 123 456</p>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px] text-green-600" data-icon="chat">chat</span>
+<span class="text-body-md">WhatsApp</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-[2px] rounded bg-green-100 text-green-800 text-label-sm font-label-sm flex items-center gap-xs w-fit">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle" data-weight="fill">check_circle</span>
+                                    Verified
+                                </span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<div class="h-1.5 w-16 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[85%]"></div>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">High</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<button class="w-8 h-8 rounded hover:bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-lg py-md">
+<input class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold text-title-md">
+                                        AS
+                                    </div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Ana Silva</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">USR-77341-MK</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<p class="text-body-md text-on-surface font-mono">RG-55443322</p>
+</td>
+<td class="px-lg py-md">
+<p class="text-body-md text-on-surface">+55 11 9988-7766</p>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px] text-blue-600" data-icon="language">language</span>
+<span class="text-body-md">Web</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-[2px] rounded bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm flex items-center gap-xs w-fit">
+<span class="material-symbols-outlined text-[14px]" data-icon="pending">pending</span>
+                                    Unverified
+                                </span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<div class="h-1.5 w-16 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[40%]"></div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Med</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<button class="w-8 h-8 rounded hover:bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-lg py-md">
+<input class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<img alt="Avatar" class="w-10 h-10 rounded-lg object-cover" data-alt="A close-up portrait of a professional male customer service lead in a sleek, minimalist tech office. He has a friendly smile and is wearing professional business attire. The background is brightly lit with cool, white corporate office tones and subtle architectural lines, maintaining a modern and trustworthy aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmCRi6vxlPEUnvFGP5wNvtcFMlFkqIhYxPoU724Q4QTt96FJL_fk8-5XYdUZ1weqceFd3xaRPFuQywipTMUJjlgmD5XsZKn4YbK5S56W5q5mj8rfeIQWdpzRL-7a5u7omDO1V6YJKIb9ceNETP3Cp-nSrOHLIF8i5tx72nVmpKxw7YQ4W8Trd7uQFTAteN6itvKgOLjT2c2oifYeKp6caBu5TSZw9Rgok1X3vLbQ4czzMC9qSBol-7Y0xYf16-9bImXHX7lFsm3_4"/>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Ricardo Gomez</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">USR-99120-PO</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<p class="text-body-md text-on-surface font-mono">CI-9008871</p>
+</td>
+<td class="px-lg py-md">
+<p class="text-body-md text-on-surface">+54 9 11 2233 4455</p>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px] text-green-600" data-icon="chat">chat</span>
+<span class="text-body-md">WhatsApp</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-[2px] rounded bg-green-100 text-green-800 text-label-sm font-label-sm flex items-center gap-xs w-fit">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle" data-weight="fill">check_circle</span>
+                                    Verified
+                                </span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<div class="h-1.5 w-16 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[95%]"></div>
+</div>
+<span class="text-label-sm font-label-sm text-secondary font-bold">Ultra</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<button class="w-8 h-8 rounded hover:bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-lg py-md">
+<input class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-on-surface flex items-center justify-center font-bold text-title-md">
+                                        ML
+                                    </div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Maria Lopez</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">USR-12003-TY</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<p class="text-body-md text-on-surface font-mono">DNI-44556677</p>
+</td>
+<td class="px-lg py-md">
+<p class="text-body-md text-on-surface">+595 971 999 888</p>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px] text-blue-600" data-icon="language">language</span>
+<span class="text-body-md">Web</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-[2px] rounded bg-error-container text-on-error-container text-label-sm font-label-sm flex items-center gap-xs w-fit">
+<span class="material-symbols-outlined text-[14px]" data-icon="cancel">cancel</span>
+                                    Rejected
+                                </span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<div class="h-1.5 w-16 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[15%]"></div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Low</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<button class="w-8 h-8 rounded hover:bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="bg-surface-container-low px-lg py-md flex items-center justify-between border-t border-outline-variant">
+<p class="text-label-md font-label-md text-on-surface-variant">Showing 1 to 4 of 12,842 contacts</p>
+<div class="flex items-center gap-sm">
+<button class="w-8 h-8 rounded border border-outline-variant bg-surface flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded border border-secondary bg-secondary-container text-on-secondary-container font-label-md text-label-md flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded border border-outline-variant bg-surface text-on-surface font-label-md text-label-md flex items-center justify-center hover:bg-surface-container-high transition-colors">2</button>
+<button class="w-8 h-8 rounded border border-outline-variant bg-surface text-on-surface font-label-md text-label-md flex items-center justify-center hover:bg-surface-container-high transition-colors">3</button>
+<span class="text-on-surface-variant">...</span>
+<button class="w-8 h-8 rounded border border-outline-variant bg-surface text-on-surface font-label-md text-label-md flex items-center justify-center hover:bg-surface-container-high transition-colors">1284</button>
+<button class="w-8 h-8 rounded border border-outline-variant bg-surface flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- System Status Summary Chips -->
+<div class="mt-lg grid grid-cols-1 md:grid-cols-4 gap-md">
+<div class="bg-surface border border-outline-variant p-md rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase">Total Contacts</p>
+<p class="text-title-lg font-title-lg text-on-surface">12,842</p>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant p-md rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center text-green-600">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase">Verified</p>
+<p class="text-title-lg font-title-lg text-on-surface">9,420</p>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant p-md rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-orange-50 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase">Pending Review</p>
+<p class="text-title-lg font-title-lg text-on-surface">312</p>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant p-md rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase">Avg. Affinity</p>
+<p class="text-title-lg font-title-lg text-on-surface">78.4%</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Suppressing as per guidelines on detailed screens, but placing one for demo if specifically required for "Main Ecosystem" - here suppressed to prioritize data table) -->
+<script>
+        // Micro-interactions
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('click', (e) => {
+                if (e.target.type !== 'checkbox' && !e.target.closest('button')) {
+                    // Logic for opening contact details
+                    console.log('Open contact details');
+                }
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-secondary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-secondary/20');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bheex.ai — Customer Operations Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Inter, sans-serif;
+    background: #fcf8fa;
+    color: #1b1b1d;
+    min-height: 100vh;
+  }
+
+  header {
+    background: #131b2e;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  header .logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  header .logo span {
+    color: #316bf3;
+  }
+
+  header .badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #bec6e0;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 3px 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 32px 64px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    color: #45464d;
+    font-size: 15px;
+    margin-bottom: 40px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #76777d;
+    margin-bottom: 16px;
+    margin-top: 36px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #e4e2e4;
+    border-radius: 14px;
+    padding: 22px 22px 18px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.18s, box-shadow 0.18s, transform 0.15s;
+    cursor: pointer;
+  }
+
+  .card:hover {
+    border-color: #316bf3;
+    box-shadow: 0 4px 20px rgba(49,107,243,0.12);
+    transform: translateY(-2px);
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .card-name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: #45464d;
+    line-height: 1.5;
+  }
+
+  .card-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0051d5;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .card-link::after {
+    content: '→';
+  }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: #76777d;
+    padding: 32px;
+    border-top: 1px solid #e4e2e4;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">bheex<span>.ai</span></div>
+  <div class="badge">Customer Operations Platform</div>
+</header>
+
+<main>
+  <h1>Pantallas del Proyecto</h1>
+  <p class="subtitle">16 pantallas HTML independientes — haz clic para abrir cada una.</p>
+
+  <div class="section-label">Acceso y Operaciones Principales</div>
+  <div class="grid">
+
+    <a class="card" href="bheex_ai_login.html" target="_blank">
+      <div class="card-icon" style="background:#f0edef;">🔐</div>
+      <div class="card-name">Login</div>
+      <div class="card-desc">Pantalla de autenticación de usuarios</div>
+      <div class="card-link">Abrir</div>
+    </a>
+
+    <a class="card" href="bheex_ai_operational_dashboard.html" target="_blank">
+      <div class="card-icon" style="background:#e8f0fe;">📊</div>
+      <div class="card-name">Operational Dashboard</div>
+      <div class="card-desc">Vista general de métricas y KPIs en tiempo real</div>
+      <div class="card-link">Abrir</div>
+    </a>
+
+    <a class="card" href="bheex_ai_conversations_hub.html" target="_blank">
+      <div class="card-icon" style="background:#e8f5e9;">💬</div>
+      <div class="card-name">Conversations Hub</div>
+      <div class="card-desc">Centro de conversaciones con clientes</div>
+      <div class="card-link">Abrir</div>
+    </a>
+
+    <a class="card" href="bheex_ai_conversation_history.html" target="_blank">
+      <div class="card-icon" style="background:#f3e5f5;">🗂️</div>
+      <div class="card-name">Conversation History</div>
+      <div class="card-desc">Historial completo de conversaciones</div>
+      <div class="card-link">Abrir</div>
+    </a>
+
+  </div>
+
+  <div class="section-label">IA y Automatización</div>
+  <div class="grid">
+
+    <a class="card" href="bheex_ai_ai_agents.html" target="_blank">
+      <div class="card-icon" style="background:#fff8e1;">🤖</div>
+      <div class="card-name">AI Agents</div>
+      <div class="card-desc">Gestión y configuración de agentes inteligentes</div>
+      <div class="card-link">Abrir</div>
+    </a>
+
+    <a class="card" href="bheex_ai_flow_builder.html" target="_blank">
+      <div class="card-icon" style="background:#e3f2fd;">🔀</div>
+      <div class="card-name">Flow Builder</div>
+      <div class="card-desc">Constructor visual de flujos de automatización</div>
+      <div class="card-link">Abrir</div>
+    </a>
+
+    <a class="card" href="bheex_ai_ai_execution_logs.html" target="_blank">
+      <div class="card-icon" style="background:#fce4ec;">📋</div>
+      <div class="card-name">AI Execution Logs</div>
+      <div class="card-desc">Registros de ejecución de agentes IA</div>
+      <div class="card-link">Abrir</div>
+    </a>
+
+    <a class="card" href="bheex_ai_knowledge_base.html" target="_blank">
+      <div class="card-icon" style="background:#e8f5e9;">📚</div>
+      <div class="card-name">Knowledge Base</div>
+      <div class="card-desc">Base de conocimiento para agentes</div>
+      <div class="card-link">Abrir</div>
+    </a>
+
+  </div>
+
+  <div class="section-label">Soporte y Clientes</div>
+  <div class="grid">
+
+    <a class="card" href="bheex_ai_tickets_management.html" target="_blank">
+      <div class="card-icon" style="background:#fff3e0;">🎫</div>
+      <div class="card-name">Tickets Management</div>
+      <div class="card-desc">Gestión de tickets de soporte</div>
+      <div class="card-link">Abrir</div>
+    </a>
+
+    <a class="card" href="bheex_ai_contacts_directory.html" target="_blank">
+      <div class="card-icon" style="background:#e8f0fe;">👥</div>
+      <div class="card-name">Contacts Directory</div>
+      <div class="card-desc">Directorio de contactos y clientes</div>
+      <div class="card-link">Abrir</div>
+    </a>
+
+    <a class="card" href="bheex_ai_channel_monitoring.html" target="_blank">
+      <div class="card-icon" style="background:#f3e5f5;">📡</div>
+      <div class="card-name">Channel Monitoring</div>
+      <div class="card-desc">Monitoreo de canales de comunicación</div>
+      <div class="card-link">Abrir</div>
+    </a>
+
+  </div>
+
+  <div class="section-label">Administración y Configuración</div>
+  <div class="grid">
+
+    <a class="card" href="bheex_ai_roles_permissions.html" target="_blank">
+      <div class="card-icon" style="background:#fce4ec;">🔑</div>
+      <div class="card-name">Roles & Permissions</div>
+      <div class="card-desc">Control de accesos y permisos por rol</div>
+      <div class="card-link">Abrir</div>
+    </a>
+
+    <a class="card" href="bheex_ai_multi_tenant_management.html" target="_blank">
+      <div class="card-icon" style="background:#e3f2fd;">🏢</div>
+      <div class="card-name">Multi-Tenant Management</div>
+      <div class="card-desc">Administración de organizaciones y tenants</div>
+      <div class="card-link">Abrir</div>
+    </a>
+
+    <a class="card" href="bheex_ai_integrations_hub.html" target="_blank">
+      <div class="card-icon" style="background:#fff8e1;">🔌</div>
+      <div class="card-name">Integrations Hub</div>
+      <div class="card-desc">Conectores con servicios externos</div>
+      <div class="card-link">Abrir</div>
+    </a>
+
+    <a class="card" href="bheex_ai_analytics_reports.html" target="_blank">
+      <div class="card-icon" style="background:#e8f5e9;">📈</div>
+      <div class="card-name">Analytics & Reports</div>
+      <div class="card-desc">Reportes avanzados y analítica</div>
+      <div class="card-link">Abrir</div>
+    </a>
+
+    <a class="card" href="bheex_ai_audit_logs.html" target="_blank">
+      <div class="card-icon" style="background:#f0edef;">🔎</div>
+      <div class="card-name">Audit Logs</div>
+      <div class="card-desc">Trazabilidad y registros de auditoría</div>
+      <div class="card-link">Abrir</div>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  Bheex.ai Customer Operations Platform &nbsp;·&nbsp; 16 pantallas &nbsp;·&nbsp; Pure HTML
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BHEEX AI - Visual Flow Builder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#bec6e0",
+                        "primary": "#000000",
+                        "outline": "#76777d",
+                        "on-secondary-fixed": "#00174b",
+                        "on-surface": "#1b1b1d",
+                        "tertiary": "#000000",
+                        "surface-bright": "#fcf8fa",
+                        "background": "#fcf8fa",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-low": "#f6f3f5",
+                        "surface-container-high": "#eae7e9",
+                        "on-primary-container": "#7c839b",
+                        "inverse-on-surface": "#f3f0f2",
+                        "surface-dim": "#dcd9db",
+                        "primary-container": "#131b2e",
+                        "surface-container-highest": "#e4e2e4",
+                        "tertiary-fixed": "#fcdeb5",
+                        "tertiary-container": "#271901",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary-fixed": "#dbe1ff",
+                        "inverse-surface": "#303032",
+                        "surface-variant": "#e4e2e4",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "surface": "#fcf8fa",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary": "#0051d5",
+                        "on-tertiary-container": "#98805d",
+                        "on-background": "#1b1b1d",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#271901",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#565e74",
+                        "on-secondary-container": "#fefcff",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "secondary-container": "#316bf3",
+                        "primary-fixed": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c6c6cd",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#f0edef",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-fixed-variant": "#003ea8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "sm": "8px",
+                        "base": "4px",
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "margin-desktop": "32px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .grid-bg {
+            background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .node-connector {
+            stroke: #94a3b8;
+            stroke-width: 2;
+            fill: none;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface overflow-hidden">
+<!-- Header Navigation -->
+<header class="fixed top-0 right-0 left-[280px] h-[72px] flex justify-between items-center px-lg bg-surface-container-lowest border-b border-outline-variant z-50">
+<div class="flex items-center gap-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h1 class="font-title-lg text-title-lg text-primary">Tier 1 Support Automation</h1>
+<span class="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed text-label-sm font-label-sm rounded uppercase tracking-wider">Active</span>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md">Last edited 2h ago by Alex M.</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-4 border-r border-outline-variant pr-lg mr-lg">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase">Tenant: Global Ops</span>
+<span class="text-on-surface-variant font-label-md text-label-md uppercase">Region: US-East</span>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+<span class="font-title-md">Test Flow</span>
+</button>
+<button class="bg-primary text-on-primary px-lg py-2 rounded-lg font-title-md hover:opacity-90 transition-opacity">
+                Deploy Agent
+            </button>
+<div class="flex items-center gap-sm ml-lg">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface-container-lowest border-r border-outline-variant flex flex-col z-50">
+<div class="p-lg mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md font-bold text-primary">OmniAI Ops</h2>
+<p class="text-label-md text-on-surface-variant uppercase">Enterprise Tier</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-md flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span>Workflows</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span>Agents</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Knowledge Base</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<!-- Node Palette Area -->
+<div class="p-md mt-auto border-t border-outline-variant">
+<h3 class="text-label-md font-label-md uppercase text-on-surface-variant mb-4 px-2">Components Palette</h3>
+<div class="grid grid-cols-2 gap-2">
+<div class="flex flex-col items-center p-3 border border-outline-variant rounded bg-surface hover:border-secondary cursor-move transition-all">
+<span class="material-symbols-outlined text-secondary mb-1">chat</span>
+<span class="text-[11px] font-medium">Trigger</span>
+</div>
+<div class="flex flex-col items-center p-3 border border-outline-variant rounded bg-surface hover:border-secondary cursor-move transition-all">
+<span class="material-symbols-outlined text-secondary mb-1">psychology</span>
+<span class="text-[11px] font-medium">AI Logic</span>
+</div>
+<div class="flex flex-col items-center p-3 border border-outline-variant rounded bg-surface hover:border-secondary cursor-move transition-all">
+<span class="material-symbols-outlined text-secondary mb-1">integration_instructions</span>
+<span class="text-[11px] font-medium">Action</span>
+</div>
+<div class="flex flex-col items-center p-3 border border-outline-variant rounded bg-surface hover:border-secondary cursor-move transition-all">
+<span class="material-symbols-outlined text-secondary mb-1">person_add</span>
+<span class="text-[11px] font-medium">Handoff</span>
+</div>
+</div>
+</div>
+<div class="p-md bg-surface-container-low border-t border-outline-variant">
+<div class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">help</span>
+<span>Help Center</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area: The Canvas -->
+<main class="ml-[280px] mt-[72px] relative h-[calc(100vh-72px)] bg-surface-container-low overflow-hidden">
+<!-- Interactive Grid Canvas -->
+<div class="absolute inset-0 grid-bg opacity-40"></div>
+<!-- Canvas Content Layer -->
+<div class="relative w-full h-full p-xl" id="canvas">
+<!-- Node Connections (SVG) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none">
+<path class="node-connector" d="M 120,100 C 200,100 200,100 280,100"></path>
+<path class="node-connector" d="M 520,100 C 600,100 600,60 680,60"></path>
+<path class="node-connector" d="M 520,100 C 600,100 600,240 680,240"></path>
+<path class="node-connector" d="M 920,60 C 1000,60 1000,100 1080,100"></path>
+<path class="node-connector" d="M 920,240 C 1000,240 1000,150 1080,150"></path>
+</svg>
+<!-- Node 1: Start -->
+<div class="absolute left-10 top-20 w-56 bg-surface-container-lowest border-2 border-primary rounded-lg shadow-md p-4 cursor-pointer hover:ring-2 hover:ring-secondary/20 transition-all z-10" onclick="openDrawer('Start')">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[18px]">input</span>
+<span class="font-title-md text-primary">Start</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Incoming Message (Omnichannel)</p>
+</div>
+<!-- Node 2: Decision (Intent) -->
+<div class="absolute left-72 top-20 w-64 bg-surface-container-lowest border-2 border-secondary rounded-lg shadow-md p-4 cursor-pointer hover:ring-2 hover:ring-secondary/20 transition-all z-10" onclick="openDrawer('Intent Classification')">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">psychology</span>
+<span class="font-title-md text-secondary">Intent Classification</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between text-label-md py-1 px-2 bg-secondary-fixed/30 rounded">
+<span>Returns/Refunds</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</div>
+<div class="flex items-center justify-between text-label-md py-1 px-2 bg-surface-container-high rounded">
+<span>Technical Issue</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Node 3: Zendesk Action -->
+<div class="absolute left-[680px] top-10 w-60 bg-surface-container-lowest border-2 border-outline-variant rounded-lg shadow-md p-4 cursor-pointer hover:ring-2 hover:ring-secondary/20 transition-all z-10" onclick="openDrawer('Zendesk Ticket')">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">confirmation_number</span>
+<span class="font-title-md">Zendesk Ticket</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Create: "Return Inquiry"</p>
+<div class="mt-2 flex items-center gap-1 text-[11px] text-green-600 font-bold uppercase">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                    Connected
+                </div>
+</div>
+<!-- Node 4: Escalation -->
+<div class="absolute left-[680px] top-[200px] w-60 bg-surface-container-lowest border-2 border-error rounded-lg shadow-md p-4 cursor-pointer hover:ring-2 hover:ring-secondary/20 transition-all z-10" onclick="openDrawer('Escalation')">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-error text-[18px]">support_agent</span>
+<span class="font-title-md text-error">Escalate to Human</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Transfer to "Tech L2" Team</p>
+</div>
+<!-- Node 5: End -->
+<div class="absolute left-[1080px] top-24 w-40 bg-surface-dim border-2 border-outline rounded-lg shadow-sm p-4 z-10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">stop_circle</span>
+<span class="font-title-md">End Flow</span>
+</div>
+</div>
+<!-- Canvas Controls -->
+<div class="absolute bottom-10 left-10 flex flex-col gap-2 bg-surface-container-lowest border border-outline-variant rounded-lg p-1 shadow-lg z-20">
+<button class="p-2 hover:bg-surface-container-high rounded transition-colors"><span class="material-symbols-outlined">add</span></button>
+<div class="h-[1px] bg-outline-variant mx-2"></div>
+<button class="p-2 hover:bg-surface-container-high rounded transition-colors"><span class="material-symbols-outlined">remove</span></button>
+<div class="h-[1px] bg-outline-variant mx-2"></div>
+<button class="p-2 hover:bg-surface-container-high rounded transition-colors"><span class="material-symbols-outlined">fit_screen</span></button>
+</div>
+<div class="absolute bottom-10 right-10 bg-surface-container-lowest border border-outline-variant rounded-full px-4 py-2 flex items-center gap-3 shadow-lg z-20">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-label-md font-label-md uppercase">System Live: 142 Req/m</span>
+</div>
+</div>
+<!-- Configuration Drawer (Right) -->
+<div class="absolute top-0 right-0 h-full w-[400px] bg-surface-container-lowest border-l border-outline-variant translate-x-full transition-transform duration-300 z-40 flex flex-col" id="config-drawer">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-container-low/50">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary" id="drawer-title">Node Configuration</h3>
+<p class="text-label-md text-on-surface-variant">Edit logic and metadata</p>
+</div>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors" onclick="closeDrawer()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-lg custom-scrollbar">
+<section class="mb-8">
+<label class="block font-label-md text-label-md uppercase text-on-surface-variant mb-2">Display Name</label>
+<input class="w-full h-10 border border-outline-variant rounded px-3 focus:border-secondary focus:ring-1 focus:ring-secondary/20 transition-all outline-none" id="node-name-input" type="text" value="Intent Classification"/>
+</section>
+<section class="mb-8">
+<div class="flex justify-between items-center mb-4">
+<label class="font-label-md text-label-md uppercase text-on-surface-variant">AI Logic Parameters</label>
+<span class="text-secondary text-[11px] font-bold cursor-pointer">Advanced View</span>
+</div>
+<div class="space-y-4">
+<div>
+<span class="block text-body-sm font-medium mb-1">Model Selection</span>
+<select class="w-full h-10 border border-outline-variant rounded px-2 bg-surface text-body-md outline-none">
+<option>Llama-3-70b (Optimized)</option>
+<option>GPT-4o Mini</option>
+<option>Claude-3.5-Sonnet</option>
+</select>
+</div>
+<div>
+<span class="block text-body-sm font-medium mb-1">Confidence Threshold (0.85)</span>
+<input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-secondary" type="range"/>
+</div>
+</div>
+</section>
+<section class="mb-8">
+<label class="block font-label-md text-label-md uppercase text-on-surface-variant mb-3">Logic Branches</label>
+<div class="space-y-2">
+<div class="p-3 border border-outline-variant rounded flex items-center justify-between group">
+<span class="text-body-md">Intent: Refunds</span>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[18px] cursor-pointer text-on-surface-variant">edit</span>
+<span class="material-symbols-outlined text-[18px] cursor-pointer text-error">delete</span>
+</div>
+</div>
+<div class="p-3 border border-outline-variant rounded flex items-center justify-between group">
+<span class="text-body-md">Intent: Technical</span>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[18px] cursor-pointer text-on-surface-variant">edit</span>
+<span class="material-symbols-outlined text-[18px] cursor-pointer text-error">delete</span>
+</div>
+</div>
+<button class="w-full py-2 border-2 border-dashed border-outline-variant rounded text-on-surface-variant text-label-md flex items-center justify-center gap-2 hover:border-secondary hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                            Add Branch
+                        </button>
+</div>
+</section>
+<section>
+<label class="block font-label-md text-label-md uppercase text-on-surface-variant mb-2">Internal Metadata</label>
+<div class="bg-surface-container-low p-3 rounded font-mono text-[12px] text-on-surface-variant">
+                        {
+                          "id": "node_88291",
+                          "type": "classification",
+                          "v": "2.1.0"
+                        }
+                    </div>
+</section>
+</div>
+<div class="p-lg border-t border-outline-variant flex gap-3 bg-surface">
+<button class="flex-1 py-2 border border-outline-variant rounded-lg font-title-md hover:bg-surface-container-high transition-colors" onclick="closeDrawer()">Discard</button>
+<button class="flex-1 py-2 bg-primary text-on-primary rounded-lg font-title-md hover:opacity-90 transition-opacity">Save Node</button>
+</div>
+</div>
+</main>
+<script>
+        function openDrawer(nodeName) {
+            const drawer = document.getElementById('config-drawer');
+            const title = document.getElementById('drawer-title');
+            const input = document.getElementById('node-name-input');
+            
+            title.innerText = nodeName;
+            input.value = nodeName;
+            drawer.classList.remove('translate-x-full');
+        }
+
+        function closeDrawer() {
+            const drawer = document.getElementById('config-drawer');
+            drawer.classList.add('translate-x-full');
+        }
+
+        // Lightweight zoom/pan simulation
+        const canvas = document.getElementById('canvas');
+        let isDragging = false;
+        let startX, startY, scrollLeft, scrollTop;
+
+        canvas.addEventListener('mousedown', (e) => {
+            if (e.target !== canvas) return;
+            isDragging = true;
+            canvas.style.cursor = 'grabbing';
+            startX = e.pageX - canvas.offsetLeft;
+            startY = e.pageY - canvas.offsetTop;
+            scrollLeft = canvas.scrollLeft;
+            scrollTop = canvas.scrollTop;
+        });
+
+        canvas.addEventListener('mouseleave', () => {
+            isDragging = false;
+            canvas.style.cursor = 'default';
+        });
+
+        canvas.addEventListener('mouseup', () => {
+            isDragging = false;
+            canvas.style.cursor = 'default';
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            const x = e.pageX - canvas.offsetLeft;
+            const y = e.pageY - canvas.offsetTop;
+            // This would normally scroll a container, but for this visual we just demonstrate state
+        });
+    </script>
+</body></html>

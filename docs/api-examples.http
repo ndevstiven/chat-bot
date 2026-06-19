@@ -1,0 +1,26 @@
+### Health
+GET http://localhost:4000/health
+
+### Simular mensaje entrante WhatsApp
+POST http://localhost:4000/whatsapp/webhook
+Content-Type: application/json
+
+{
+  "from": "573001112233",
+  "text": "no me llego el comprobante",
+  "providerMessageId": "wamid.demo.1"
+}
+
+### Probar clasificador IA
+POST http://localhost:4000/ai/test-message
+Content-Type: application/json
+
+{
+  "text": "quiero hablar con un asesor"
+}
+
+### Conversaciones
+GET http://localhost:4000/conversations
+
+### Tickets
+GET http://localhost:4000/tickets

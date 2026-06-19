@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#565e74",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-surface-variant": "#45464d",
+                    "on-tertiary-fixed": "#271901",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "error": "#ba1a1a",
+                    "surface": "#fcf8fa",
+                    "inverse-primary": "#bec6e0",
+                    "tertiary-container": "#271901",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "background": "#fcf8fa",
+                    "primary-fixed": "#dae2fd",
+                    "surface-container": "#f0edef",
+                    "outline-variant": "#c6c6cd",
+                    "on-secondary-container": "#fefcff",
+                    "inverse-surface": "#303032",
+                    "outline": "#76777d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#7c839b",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "surface-container-low": "#f6f3f5",
+                    "tertiary-fixed": "#fcdeb5",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#dcd9db",
+                    "secondary-container": "#316bf3",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-background": "#1b1b1d",
+                    "surface-container-highest": "#e4e2e4",
+                    "surface-variant": "#e4e2e4",
+                    "on-surface": "#1b1b1d",
+                    "primary": "#000000",
+                    "secondary": "#0051d5",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#f3f0f2",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#00174b",
+                    "surface-bright": "#fcf8fa",
+                    "surface-container-high": "#eae7e9",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#000000",
+                    "on-tertiary-container": "#98805d",
+                    "primary-container": "#131b2e",
+                    "on-primary-fixed": "#131b2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "margin-desktop": "32px",
+                    "margin-mobile": "16px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "base": "4px",
+                    "sm": "8px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "title-md": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "title-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "title-lg": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+        .custom-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] bg-surface-container-lowest border-r border-outline-variant flex flex-col p-4 gap-2 z-50">
+<div class="flex items-center gap-3 px-2 mb-6">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div>
+<h1 class="text-title-lg font-title-lg font-bold text-primary leading-tight">BHEEX AI</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Customer Operations</p>
+</div>
+</div>
+<button class="flex items-center justify-center gap-2 w-full py-3 bg-primary text-white font-title-md text-title-md rounded-lg mb-6 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-[20px]">add</span>
+            New Workflow
+        </button>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-title-md text-title-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-title-md text-title-md">Workflows</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-title-md text-title-md">Customer Data</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-title-md text-title-md">AI Models</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-title-md text-title-md">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-title-md text-title-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-title-md text-title-md">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-title-md text-title-md">Documentation</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="flex-1 ml-[280px] min-h-screen flex flex-col bg-background">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 h-[72px] left-[280px] bg-surface flex items-center justify-between px-8 z-40 border-b border-outline-variant">
+<div class="flex items-center gap-6 flex-1">
+<div class="relative w-full max-w-xl">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all" placeholder="Search conversations, customers, or transcript snippets..." type="text"/>
+</div>
+<div class="flex items-center gap-4 border-l border-outline-variant pl-6">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Platform Status</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">API Docs</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-4 py-2 text-secondary font-title-md text-title-md hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer">Feedback</button>
+<button class="px-4 py-2 bg-secondary text-white font-title-md text-title-md rounded-lg hover:opacity-90 transition-all cursor-pointer">Deploy AI</button>
+<div class="flex items-center gap-2 border-l border-outline-variant pl-4 ml-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden cursor-pointer border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a young female tech executive with a confident expression, set against a neutral, high-key studio background that aligns with a clean and modern enterprise aesthetic. The lighting is soft and even, highlighting her professional demeanor in a corporate yet approachable manner." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXRlxTqngudNcHkzZycEWQw7v_PGd_VilEvuzRGg-asykxI1sdriB0PwSKD4SKm4v8NQELFaLCsSbtzRjMUdywK-rFbp4VIRXCuhZP0o4EPB9faI4YyutyuVehnNVJuWwL2wdSBLvIktXEFR-zWFcnX901t1OiIRlcWG3C6B4Vs58UhaN85esXomRueBHkduoFCjnEido-Eq-f-v4XtAoFPFzQdD7hi32HboPx5f23lznX3ULnGku8I9FvPeEENEL9PEKPX3xXeD4"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas Area -->
+<div class="mt-[72px] p-8 flex flex-col gap-6">
+<!-- Page Header & Advanced Filters -->
+<section class="flex flex-col gap-6">
+<div class="flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant mb-1">
+<span>Analytics</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary">Conversation History</span>
+</nav>
+<h2 class="text-headline-lg font-headline-lg text-primary">Conversation History</h2>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg font-title-md text-title-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+                            Export CSV
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg font-title-md text-title-md hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+                            Advanced Filters
+                        </button>
+</div>
+</div>
+<!-- Filter Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-4 bg-surface-container-lowest p-5 border border-outline-variant rounded-xl">
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Date Range</label>
+<select class="w-full h-10 px-3 bg-white border border-outline-variant rounded-lg text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">
+<option>Last 30 Days</option>
+<option>Last 7 Days</option>
+<option>Today</option>
+<option>Custom Range...</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Channel</label>
+<select class="w-full h-10 px-3 bg-white border border-outline-variant rounded-lg text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">
+<option>All Channels</option>
+<option>Web Chat</option>
+<option>Email</option>
+<option>WhatsApp</option>
+<option>Voice AI</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Sentiment</label>
+<select class="w-full h-10 px-3 bg-white border border-outline-variant rounded-lg text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">
+<option>Any Sentiment</option>
+<option>Positive</option>
+<option>Neutral</option>
+<option>Negative</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Agent</label>
+<select class="w-full h-10 px-3 bg-white border border-outline-variant rounded-lg text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">
+<option>All Agents</option>
+<option>AI Assistant</option>
+<option>Sarah Miller</option>
+<option>James Wilson</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Customer ID</label>
+<input class="w-full h-10 px-3 bg-white border border-outline-variant rounded-lg text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary outline-none" placeholder="Search ID..." type="text"/>
+</div>
+</div>
+</section>
+<!-- Results Section: Bento Grid Hybrid -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Main Table Container -->
+<section class="col-span-12 xl:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low/50">
+<span class="text-title-md font-title-md">Results (1,248)</span>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<button class="p-1 hover:bg-surface-container-high rounded"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<span class="text-label-md font-label-md">Page 1 of 62</span>
+<button class="p-1 hover:bg-surface-container-high rounded"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-3 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Timestamp</th>
+<th class="px-6 py-3 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Customer</th>
+<th class="px-6 py-3 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Channel</th>
+<th class="px-6 py-3 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Sentiment</th>
+<th class="px-6 py-3 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-6 py-3"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low cursor-pointer transition-colors group" onclick="openPreview('C-8921')">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-body-md font-title-md">Oct 24, 14:32</span>
+<span class="text-label-sm text-on-surface-variant">2 mins ago</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary font-bold text-[12px]">JD</div>
+<div class="flex flex-col">
+<span class="text-body-md font-title-md">Jane Doe</span>
+<span class="text-label-sm text-on-surface-variant">ID: 8921-X</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+<span class="text-body-md">Web Chat</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-green-100 text-green-700 text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                            Positive
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container-high px-2 py-1 rounded">Resolved</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">visibility</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low cursor-pointer transition-colors group" onclick="openPreview('C-1102')">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-body-md font-title-md">Oct 24, 12:15</span>
+<span class="text-label-sm text-on-surface-variant">2 hours ago</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed-dim flex items-center justify-center text-on-tertiary-fixed font-bold text-[12px]">BK</div>
+<div class="flex flex-col">
+<span class="text-body-md font-title-md">Brian Kemp</span>
+<span class="text-label-sm text-on-surface-variant">ID: 1102-A</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span class="text-body-md">Email</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                            Negative
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<span class="text-label-sm font-label-sm text-error bg-error-container/50 px-2 py-1 rounded">Urgent</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">visibility</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low cursor-pointer transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-body-md font-title-md">Oct 24, 09:45</span>
+<span class="text-label-sm text-on-surface-variant">4 hours ago</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed-dim flex items-center justify-center text-on-primary-fixed font-bold text-[12px]">MS</div>
+<div class="flex flex-col">
+<span class="text-body-md font-title-md">Marcus Smith</span>
+<span class="text-label-sm text-on-surface-variant">ID: 5542-Z</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+<span class="text-body-md">Voice AI</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+                                            Neutral
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container-high px-2 py-1 rounded">Transferred</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">visibility</span>
+</td>
+</tr>
+<!-- More Rows placeholder -->
+<tr class="bg-surface-container-low/20">
+<td class="px-6 py-8 text-center text-on-surface-variant font-body-sm italic" colspan="6">
+                                        Scroll to load more historical data
+                                    </td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Detail Preview Pane -->
+<aside class="col-span-12 xl:col-span-4 flex flex-col gap-6" id="preview-pane">
+<!-- Preview Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 h-full flex flex-col shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-title-lg font-title-lg">Conversation Preview</h3>
+<button class="p-1 hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined">open_in_new</span>
+</button>
+</div>
+<!-- Chat Visualization -->
+<div class="flex-1 overflow-y-auto space-y-4 pr-2 mb-6">
+<!-- Message 1 -->
+<div class="flex flex-col gap-1 max-w-[85%]">
+<span class="text-label-sm font-label-sm text-on-surface-variant ml-1">Customer (Jane Doe)</span>
+<div class="bg-surface-container-high p-3 rounded-tr-xl rounded-br-xl rounded-bl-xl text-body-md">
+                                    Hi, I need to upgrade my plan but the dashboard keeps giving me an error code 402. Can you help?
+                                </div>
+</div>
+<!-- Message 2 -->
+<div class="flex flex-col gap-1 max-w-[85%] ml-auto items-end">
+<span class="text-label-sm font-label-sm text-secondary mr-1">BHEEX AI Assistant</span>
+<div class="bg-secondary-container text-on-secondary-container p-3 rounded-tl-xl rounded-bl-xl rounded-br-xl text-body-md shadow-sm">
+                                    I'd be happy to help, Jane. I've detected a payment authorization issue with your saved card. Would you like to update your billing info?
+                                </div>
+</div>
+<!-- Message 3 -->
+<div class="flex flex-col gap-1 max-w-[85%]">
+<span class="text-label-sm font-label-sm text-on-surface-variant ml-1">Customer (Jane Doe)</span>
+<div class="bg-surface-container-high p-3 rounded-tr-xl rounded-br-xl rounded-bl-xl text-body-md">
+                                    Oh, I see. Yes, let me update that. Send me the secure link please!
+                                </div>
+</div>
+<!-- AI Summary -->
+<div class="bg-tertiary-container/10 border border-tertiary-fixed-dim/30 p-4 rounded-xl mt-4">
+<div class="flex items-center gap-2 mb-2 text-on-tertiary-container">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span class="text-label-md font-label-md uppercase tracking-wider">AI Insight Summary</span>
+</div>
+<p class="text-body-sm text-on-surface leading-relaxed">
+                                    User encountered a billing friction point. AI successfully identified the error code as a card expiry issue. Sentiment shifted from Frustrated to Satisfied post-resolution link delivery.
+                                </p>
+</div>
+</div>
+<!-- Metadata Footer -->
+<div class="pt-6 border-t border-outline-variant grid grid-cols-2 gap-4">
+<div>
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase block mb-1">Intent</label>
+<span class="text-body-md font-title-md">Billing Inquiry</span>
+</div>
+<div>
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase block mb-1">Duration</label>
+<span class="text-body-md font-title-md">4m 12s</span>
+</div>
+<div>
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase block mb-1">Resolution</label>
+<span class="text-body-md font-title-md text-green-600">Success</span>
+</div>
+<div>
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase block mb-1">Agent Handle</label>
+<span class="text-body-md font-title-md">Autonomous</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Dashboard Analytics Quick Glance -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-md font-label-md text-on-surface-variant">Avg. Response Time</span>
+<span class="material-symbols-outlined text-secondary">speed</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-md font-headline-md">1.2s</span>
+<span class="text-label-sm text-green-600 font-bold">-15% vs LY</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-md font-label-md text-on-surface-variant">CSAT Score</span>
+<span class="material-symbols-outlined text-secondary">sentiment_satisfied</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-md font-headline-md">4.8/5.0</span>
+<span class="text-label-sm text-green-600 font-bold">+2.4%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-md font-label-md text-on-surface-variant">Daily Vol. Peak</span>
+<span class="material-symbols-outlined text-secondary">show_chart</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-md font-headline-md">14.2k</span>
+<span class="text-label-sm text-on-surface-variant font-bold">Stable</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-md font-label-md text-on-surface-variant">AI Containment</span>
+<span class="material-symbols-outlined text-secondary">shield</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-md font-headline-md">92.4%</span>
+<span class="text-label-sm text-green-600 font-bold">+5.1%</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<script>
+        function openPreview(id) {
+            // Visual feedback for selection
+            console.log("Opening preview for conversation: " + id);
+            const pane = document.getElementById('preview-pane');
+            pane.style.opacity = '0.5';
+            setTimeout(() => {
+                pane.style.opacity = '1';
+                // In a real app, this would fetch data for the specific ID
+            }, 150);
+        }
+
+        // Add some micro-interaction to the table rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', () => {
+                document.querySelectorAll('tbody tr').forEach(r => r.classList.remove('bg-surface-container-high'));
+                row.classList.add('bg-surface-container-high');
+            });
+        });
+    </script>
+</body></html>

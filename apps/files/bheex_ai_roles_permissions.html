@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BHEEX AI - Roles &amp; Permissions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#dbe1ff",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f3f0f2",
+                    "on-surface": "#1b1b1d",
+                    "surface-container-highest": "#e4e2e4",
+                    "primary-container": "#131b2e",
+                    "outline": "#76777d",
+                    "on-primary-container": "#7c839b",
+                    "secondary": "#0051d5",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "on-tertiary-fixed": "#271901",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#98805d",
+                    "surface-variant": "#e4e2e4",
+                    "primary-fixed": "#dae2fd",
+                    "surface-container-low": "#f6f3f5",
+                    "on-background": "#1b1b1d",
+                    "surface-container": "#f0edef",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "surface-dim": "#dcd9db",
+                    "background": "#fcf8fa",
+                    "tertiary-fixed": "#fcdeb5",
+                    "inverse-primary": "#bec6e0",
+                    "on-surface-variant": "#45464d",
+                    "surface-tint": "#565e74",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#271901",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#303032",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "surface": "#fcf8fa",
+                    "primary": "#000000",
+                    "secondary-container": "#316bf3",
+                    "surface-container-high": "#eae7e9",
+                    "on-primary-fixed": "#131b2e",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-secondary-container": "#fefcff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#00174b",
+                    "tertiary": "#000000",
+                    "outline-variant": "#c6c6cd",
+                    "surface-bright": "#fcf8fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "container-max": "1440px",
+                    "margin-desktop": "32px",
+                    "base": "4px",
+                    "margin-mobile": "16px",
+                    "sm": "8px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "title-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "title-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "title-lg": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+        
+        .matrix-table th { @apply sticky top-0 bg-surface-container-low z-10; }
+        .matrix-table td, .matrix-table th { @apply border-b border-outline-variant; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 overflow-y-auto bg-surface dark:bg-surface-dim border-r border-outline-variant dark:border-outline flex flex-col py-md z-[60]">
+<div class="px-lg mb-xl">
+<div class="text-headline-md font-headline-md font-bold text-on-surface">BHEEX AI</div>
+<div class="text-label-md font-label-md text-on-surface-variant">Customer Ops Hub</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center px-lg py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined mr-md">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center px-lg py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined mr-md">forum</span>
+<span class="text-label-md font-label-md">Conversations</span>
+</a>
+<!-- ... skipped for brevity in active state display, showing Roles active ... -->
+<div class="py-xs text-[10px] px-lg uppercase font-bold text-outline tracking-widest mt-md">Management</div>
+<a class="flex items-center px-lg py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined mr-md">group</span>
+<span class="text-label-md font-label-md">Users</span>
+</a>
+<a class="flex items-center px-lg py-sm text-secondary font-bold border-r-2 border-secondary bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined mr-md">security</span>
+<span class="text-label-md font-label-md">Roles</span>
+</a>
+<a class="flex items-center px-lg py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined mr-md">rule</span>
+<span class="text-label-md font-label-md">Permissions</span>
+</a>
+<a class="flex items-center px-lg py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined mr-md">extension</span>
+<span class="text-label-md font-label-md">Integrations</span>
+</a>
+</nav>
+<div class="px-lg pt-md mt-auto border-t border-outline-variant">
+<div class="flex items-center space-x-3 p-2 rounded-lg hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-white font-bold text-xs">AP</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-label-md font-bold truncate">Apostala Paraguay</p>
+<p class="text-[10px] text-on-surface-variant truncate">Admin Console</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">unfold_more</span>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="h-[72px] w-full sticky top-0 z-50 bg-surface border-b border-outline-variant flex items-center justify-between px-lg ml-[280px] w-[calc(100%-280px)]">
+<div class="flex items-center">
+<div class="bg-surface-container-low border border-outline-variant rounded-lg px-md py-xs flex items-center w-64 mr-xl">
+<span class="material-symbols-outlined text-outline mr-sm text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full" placeholder="Search commands..." type="text"/>
+</div>
+<nav class="hidden md:flex space-x-lg">
+<a class="text-primary font-bold text-label-md" href="#">Dashboard</a>
+<a class="text-on-surface-variant text-label-md hover:text-primary" href="#">Conversations</a>
+<a class="text-on-surface-variant text-label-md hover:text-primary" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center space-x-md">
+<button class="flex items-center space-x-2 px-sm py-xs hover:bg-surface-container rounded transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">hub</span>
+<span class="text-label-md">Production</span>
+</button>
+<div class="h-6 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center space-x-xs">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[280px] p-xl min-h-[calc(100vh-72px)] bg-background">
+<!-- Header Section -->
+<div class="mb-xl flex items-end justify-between">
+<div>
+<nav aria-label="Breadcrumb" class="flex text-label-sm text-on-surface-variant mb-xs">
+<span class="hover:text-secondary cursor-pointer">Administration</span>
+<span class="mx-2">/</span>
+<span class="text-on-surface font-semibold">Roles &amp; Permissions</span>
+</nav>
+<h1 class="text-headline-lg font-headline-lg text-on-surface">Roles &amp; Permissions</h1>
+<p class="text-body-md text-on-surface-variant mt-1">Define access control and granular module visibility for platform users.</p>
+</div>
+<button class="bg-secondary text-on-secondary px-lg py-md rounded-lg font-title-md flex items-center space-x-2 shadow-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-md">add</span>
+<span>Create New Role</span>
+</button>
+</div>
+<div class="grid grid-cols-12 gap-lg items-start">
+<!-- Role Selector (Sidebar List) -->
+<div class="col-span-3 bg-surface border border-outline-variant rounded-xl overflow-hidden">
+<div class="p-md border-b border-outline-variant bg-surface-container-low">
+<h3 class="text-title-md text-on-surface">Platform Roles</h3>
+</div>
+<div class="flex flex-col">
+<button class="flex items-center justify-between p-lg text-left border-l-4 border-secondary bg-secondary-container/10 transition-colors">
+<div>
+<p class="text-title-md font-bold text-secondary">Super Admin</p>
+<p class="text-label-sm text-on-surface-variant">Full system access</p>
+</div>
+<span class="material-symbols-outlined text-secondary">chevron_right</span>
+</button>
+<button class="flex items-center justify-between p-lg text-left border-l-4 border-transparent hover:bg-surface-container-low transition-colors">
+<div>
+<p class="text-title-md font-bold text-on-surface">Ops Lead</p>
+<p class="text-label-sm text-on-surface-variant">Manage agents &amp; tickets</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+<button class="flex items-center justify-between p-lg text-left border-l-4 border-transparent hover:bg-surface-container-low transition-colors">
+<div>
+<p class="text-title-md font-bold text-on-surface">Agent</p>
+<p class="text-label-sm text-on-surface-variant">Conversation focus</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+<button class="flex items-center justify-between p-lg text-left border-l-4 border-transparent hover:bg-surface-container-low transition-colors">
+<div>
+<p class="text-title-md font-bold text-on-surface">Marketing</p>
+<p class="text-label-sm text-on-surface-variant">Campaign management</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+<button class="flex items-center justify-between p-lg text-left border-l-4 border-transparent hover:bg-surface-container-low transition-colors">
+<div>
+<p class="text-title-md font-bold text-on-surface">Viewer</p>
+<p class="text-label-sm text-on-surface-variant">Read-only monitoring</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Permissions Matrix -->
+<div class="col-span-9 bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-lg border-b border-outline-variant flex items-center justify-between">
+<div>
+<h2 class="text-title-lg font-bold text-on-surface">Editing: Super Admin</h2>
+<p class="text-body-sm text-on-surface-variant">Permissions for this role apply globally across all tenants.</p>
+</div>
+<div class="flex items-center space-x-md">
+<div class="flex items-center space-x-2">
+<span class="w-3 h-3 bg-secondary rounded-full"></span>
+<span class="text-label-md">Enabled</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="w-3 h-3 bg-outline-variant rounded-full"></span>
+<span class="text-label-md">Disabled</span>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left matrix-table border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="p-lg text-label-md uppercase tracking-wider text-on-surface-variant font-bold w-1/3">Module / Resource</th>
+<th class="p-lg text-label-md uppercase tracking-wider text-on-surface-variant font-bold text-center">View</th>
+<th class="p-lg text-label-md uppercase tracking-wider text-on-surface-variant font-bold text-center">Create</th>
+<th class="p-lg text-label-md uppercase tracking-wider text-on-surface-variant font-bold text-center">Edit</th>
+<th class="p-lg text-label-md uppercase tracking-wider text-on-surface-variant font-bold text-center">Delete</th>
+<th class="p-lg text-label-md uppercase tracking-wider text-on-surface-variant font-bold text-center">Admin</th>
+</tr>
+</thead>
+<tbody class="text-body-md">
+<!-- Dashboard -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-lg">
+<div class="flex items-center space-x-md">
+<span class="material-symbols-outlined text-outline">dashboard</span>
+<span class="font-semibold">Dashboard</span>
+</div>
+</td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+</tr>
+<!-- Conversations -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-lg">
+<div class="flex items-center space-x-md">
+<span class="material-symbols-outlined text-outline">forum</span>
+<span class="font-semibold">Conversations</span>
+</div>
+</td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+</tr>
+<!-- AI Agents -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-lg">
+<div class="flex items-center space-x-md">
+<span class="material-symbols-outlined text-outline">smart_toy</span>
+<span class="font-semibold">AI Agents</span>
+</div>
+</td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+</tr>
+<!-- Flow Builder -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-lg">
+<div class="flex items-center space-x-md">
+<span class="material-symbols-outlined text-outline">account_tree</span>
+<span class="font-semibold">Flow Builder</span>
+</div>
+</td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+</tr>
+<!-- Integrations -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-lg">
+<div class="flex items-center space-x-md">
+<span class="material-symbols-outlined text-outline">extension</span>
+<span class="font-semibold">Integrations</span>
+</div>
+</td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+</tr>
+<!-- Users -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-lg">
+<div class="flex items-center space-x-md">
+<span class="material-symbols-outlined text-outline">group</span>
+<span class="font-semibold">Users Management</span>
+</div>
+</td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+</tr>
+<!-- Audit Logs -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-lg">
+<div class="flex items-center space-x-md">
+<span class="material-symbols-outlined text-outline">history_edu</span>
+<span class="font-semibold">Audit Logs</span>
+</div>
+</td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+<td class="p-lg text-center"><span class="text-outline italic text-label-sm">N/A</span></td>
+<td class="p-lg text-center"><span class="text-outline italic text-label-sm">N/A</span></td>
+<td class="p-lg text-center"><span class="text-outline italic text-label-sm">N/A</span></td>
+<td class="p-lg text-center"><input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-lg bg-surface-container-low border-t border-outline-variant text-right">
+<p class="text-label-sm text-on-surface-variant">Last modified by admin@bheex.ai on Oct 24, 2023</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Save Bar (Visible on Change) -->
+<div class="fixed bottom-lg left-1/2 -translate-x-1/2 ml-[140px] bg-inverse-surface text-inverse-on-surface px-xl py-md rounded-full shadow-2xl flex items-center space-x-xl border border-outline z-[100] transform transition-transform duration-300 translate-y-32" id="save-bar">
+<div class="flex items-center space-x-md">
+<div class="w-2 h-2 bg-secondary rounded-full animate-pulse"></div>
+<p class="text-label-md font-bold">You have unsaved changes</p>
+</div>
+<div class="flex items-center space-x-md">
+<button class="text-label-md font-bold hover:text-white transition-colors" onclick="hideSaveBar()">Discard</button>
+<button class="bg-secondary text-white px-lg py-sm rounded-full font-bold text-label-md hover:brightness-110 transition-all" onclick="hideSaveBar()">Save Changes</button>
+</div>
+</div>
+<script>
+        // Micro-interaction: Show save bar when checkboxes are toggled
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const saveBar = document.getElementById('save-bar');
+        
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                saveBar.classList.remove('translate-y-32');
+                saveBar.classList.add('translate-y-0');
+            });
+        });
+
+        function hideSaveBar() {
+            saveBar.classList.add('translate-y-32');
+            saveBar.classList.remove('translate-y-0');
+        }
+    </script>
+</body></html>

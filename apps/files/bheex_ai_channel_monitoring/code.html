@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BHEEX AI - Channel Monitoring</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcf8fa;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #E2E8F0;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#565e74",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-surface-variant": "#45464d",
+                        "on-tertiary-fixed": "#271901",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "error": "#ba1a1a",
+                        "surface": "#fcf8fa",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-container": "#271901",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "background": "#fcf8fa",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container": "#f0edef",
+                        "outline-variant": "#c6c6cd",
+                        "on-secondary-container": "#fefcff",
+                        "inverse-surface": "#303032",
+                        "outline": "#76777d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#7c839b",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface-container-low": "#f6f3f5",
+                        "tertiary-fixed": "#fcdeb5",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#dcd9db",
+                        "secondary-container": "#316bf3",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-background": "#1b1b1d",
+                        "surface-container-highest": "#e4e2e4",
+                        "surface-variant": "#e4e2e4",
+                        "on-surface": "#1b1b1d",
+                        "primary": "#000000",
+                        "secondary": "#0051d5",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f3f0f2",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-bright": "#fcf8fa",
+                        "surface-container-high": "#eae7e9",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#000000",
+                        "on-tertiary-container": "#98805d",
+                        "primary-container": "#131b2e",
+                        "on-primary-fixed": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "title-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "title-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "title-lg": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] bg-surface-container-lowest border-r border-outline-variant flex flex-col p-4 gap-2">
+<div class="mb-8 px-4 py-2">
+<h1 class="text-primary font-title-lg text-title-lg font-bold">BHEEX AI</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Customer Operations</p>
+</div>
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-title-md text-title-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-title-md text-title-md">Workflows</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-title-md text-title-md">Customer Data</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-title-md text-title-md">AI Models</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-title-md text-title-md">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-title-md text-title-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-title-md text-title-md">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-title-md text-title-md">Documentation</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 h-[72px] left-[280px] bg-surface border-b border-outline-variant flex items-center justify-between px-8 z-10">
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-outline">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 py-2 text-body-md w-64 focus:outline-none focus:ring-1 focus:ring-secondary" placeholder="Search signals..." type="text"/>
+</div>
+<nav class="flex gap-4">
+<a class="font-label-md text-label-md text-secondary font-bold border-b-2 border-secondary h-[72px] flex items-center" href="#">Platform Status</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary h-[72px] flex items-center transition-colors" href="#">API Docs</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-surface-container-low border border-outline-variant px-4 py-2 rounded-lg text-title-md font-title-md hover:bg-surface-container-high transition-colors">
+                Feedback
+            </button>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-title-md font-title-md active:opacity-80 transition-all">
+                Deploy AI
+            </button>
+<div class="flex items-center gap-2 ml-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="h-full w-full object-cover" data-alt="Close up portrait of a professional corporate executive in a modern bright office environment. High-key soft lighting emphasizes clarity and confidence. The style is professional and minimalist with a shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMQP5Ehny3HtpNjVcIUBRMO2cYMcWXRQM4vIqevkn92tJqSFKtlF2bLlDExn_dOWncsvLToQVP2mKz9XyfKpW68QjWXgmNsakuVBaUti2bybP9JjcbAikPg3PziXUQjHm15NZvqhct8h0ImHxKsh7lZL8OEpr81eijMGYXvYafEUVIwJXnweFcIH8WjR4vPMnDY47xaYK2pYomG7u6Jsapf28cvW-eOVhWN9XDGeuV1ozhdrqxkUunbVjgIQcYJdHUL-q39J2FNh4"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[280px] mt-[72px] p-8">
+<div class="mb-8">
+<h2 class="font-headline-lg text-headline-lg text-primary">Channel Monitoring</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Real-time connectivity and performance metrics across communication infrastructure.</p>
+</div>
+<!-- Channel Status Bento Grid -->
+<div class="bento-grid mb-8">
+<!-- WhatsApp Channel -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 transition-all hover:shadow-sm">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-[#25D366]/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[#25D366] text-[28px]" data-icon="chat">chat</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg">WhatsApp</h3>
+<p class="font-label-md text-label-md text-outline">API v2.4.0</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 text-green-700">
+<div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Connected</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 bg-surface-container-low rounded-lg">
+<p class="font-label-sm text-label-sm text-outline mb-1">LATENCY</p>
+<p class="font-headline-md text-headline-md">124<span class="text-label-md font-normal ml-1">ms</span></p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg">
+<p class="font-label-sm text-label-sm text-outline mb-1">UPTIME</p>
+<p class="font-headline-md text-headline-md">99.9<span class="text-label-md font-normal ml-1">%</span></p>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">12.4k Msgs (24h)</span>
+<button class="text-secondary font-label-md text-label-md hover:underline">View Logs</button>
+</div>
+</div>
+</div>
+<!-- Instagram Channel -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 transition-all hover:shadow-sm">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-[#E4405F]/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[#E4405F] text-[28px]" data-icon="photo_camera">photo_camera</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg">Instagram</h3>
+<p class="font-label-md text-label-md text-outline">Direct Messaging API</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-red-700">
+<span class="material-symbols-outlined text-[14px]" data-icon="error">error</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Error</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 bg-surface-container-low rounded-lg">
+<p class="font-label-sm text-label-sm text-outline mb-1">LATENCY</p>
+<p class="font-headline-md text-headline-md text-error">ERR</p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg">
+<p class="font-label-sm text-label-sm text-outline mb-1">UPTIME</p>
+<p class="font-headline-md text-headline-md">84.2<span class="text-label-md font-normal ml-1">%</span></p>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-error">Auth Token Expired</span>
+<button class="bg-secondary text-on-secondary px-3 py-1 rounded text-label-sm">Reconnect</button>
+</div>
+</div>
+</div>
+<!-- Web Chat Channel -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 transition-all hover:shadow-sm">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[28px]" data-icon="web">web</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg">Web Chat</h3>
+<p class="font-label-md text-label-md text-outline">SDK v4.12.0</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 text-green-700">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Connected</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 bg-surface-container-low rounded-lg">
+<p class="font-label-sm text-label-sm text-outline mb-1">LATENCY</p>
+<p class="font-headline-md text-headline-md">42<span class="text-label-md font-normal ml-1">ms</span></p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg">
+<p class="font-label-sm text-label-sm text-outline mb-1">UPTIME</p>
+<p class="font-headline-md text-headline-md">100<span class="text-label-md font-normal ml-1">%</span></p>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Active users: 842</span>
+<button class="text-secondary font-label-md text-label-md hover:underline">Config</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Real-time Traffic Graph & Error Log -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Traffic Visualization -->
+<div class="col-span-12 xl:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 relative overflow-hidden">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-title-lg text-title-lg">Message Throughput</h3>
+<div class="flex gap-2">
+<span class="flex items-center gap-1 font-label-sm text-label-sm"><span class="w-2 h-2 rounded-full bg-secondary"></span> Sent</span>
+<span class="flex items-center gap-1 font-label-sm text-label-sm"><span class="w-2 h-2 rounded-full bg-primary"></span> Received</span>
+</div>
+</div>
+<!-- Mock Graph Area -->
+<div class="h-[300px] w-full flex items-end gap-1 px-2 relative">
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none py-1">
+<div class="w-full border-t border-outline-variant/30 text-label-sm text-outline">50k</div>
+<div class="w-full border-t border-outline-variant/30 text-label-sm text-outline">25k</div>
+<div class="w-full border-t border-outline-variant/30 text-label-sm text-outline">0</div>
+</div>
+<!-- Simplified bar chart logic -->
+<div class="flex-1 bg-secondary/20 h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 h-[45%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 h-[70%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 h-[85%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 h-[40%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 h-[55%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 h-[90%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 h-[65%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 h-[30%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 h-[80%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 h-[50%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 h-[75%] rounded-t-sm"></div>
+</div>
+<div class="flex justify-between mt-4 px-2 font-label-sm text-label-sm text-outline">
+<span>00:00</span>
+<span>06:00</span>
+<span>12:00</span>
+<span>18:00</span>
+<span>23:59</span>
+</div>
+</div>
+<!-- Recent Error Log -->
+<div class="col-span-12 xl:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-title-lg text-title-lg">Recent Errors</h3>
+<button class="p-1.5 hover:bg-surface-container-low rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="flex gap-4 p-3 hover:bg-surface-container-low transition-colors rounded-lg cursor-pointer border-l-4 border-error">
+<div class="flex-shrink-0">
+<span class="material-symbols-outlined text-error" data-icon="report">report</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<div class="flex justify-between">
+<span class="font-title-md text-title-md truncate">Instagram Auth Failure</span>
+<span class="font-label-sm text-label-sm text-outline whitespace-nowrap">2m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">OAuth 2.0 token refreshed failed with code 401.</p>
+</div>
+</div>
+<div class="flex gap-4 p-3 hover:bg-surface-container-low transition-colors rounded-lg cursor-pointer border-l-4 border-orange-400">
+<div class="flex-shrink-0">
+<span class="material-symbols-outlined text-orange-400" data-icon="warning">warning</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<div class="flex justify-between">
+<span class="font-title-md text-title-md truncate">WhatsApp High Latency</span>
+<span class="font-label-sm text-label-sm text-outline whitespace-nowrap">14m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">API response time exceeded 2000ms threshold.</p>
+</div>
+</div>
+<div class="flex gap-4 p-3 hover:bg-surface-container-low transition-colors rounded-lg cursor-pointer border-l-4 border-error">
+<div class="flex-shrink-0">
+<span class="material-symbols-outlined text-error" data-icon="report">report</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<div class="flex justify-between">
+<span class="font-title-md text-title-md truncate">Webhook Endpoint 502</span>
+<span class="font-label-sm text-label-sm text-outline whitespace-nowrap">45m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Bad Gateway error on customer-feedback endpoint.</p>
+</div>
+</div>
+<div class="flex gap-4 p-3 hover:bg-surface-container-low transition-colors rounded-lg cursor-pointer border-l-4 border-error">
+<div class="flex-shrink-0">
+<span class="material-symbols-outlined text-error" data-icon="report">report</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<div class="flex justify-between">
+<span class="font-title-md text-title-md truncate">Rate Limit Exceeded</span>
+<span class="font-label-sm text-label-sm text-outline whitespace-nowrap">1h ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Messenger API rate limit 80% consumed.</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors uppercase tracking-widest">
+                    View All Activity
+                </button>
+</div>
+</div>
+</main>
+<script>
+        // Simple interactive hover effect for the graph bars
+        const bars = document.querySelectorAll('.flex-1.bg-secondary\\/20');
+        bars.forEach(bar => {
+            bar.addEventListener('mouseenter', () => {
+                bar.classList.replace('bg-secondary/20', 'bg-secondary');
+            });
+            bar.addEventListener('mouseleave', () => {
+                bar.classList.replace('bg-secondary', 'bg-secondary/20');
+            });
+        });
+    </script>
+</body></html>

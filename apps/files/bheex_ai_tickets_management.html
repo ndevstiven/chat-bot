@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BHEEX AI | Enterprise Ticket Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+            vertical-align: middle;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e4e2e4; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c6c6cd; }
+        
+        .ticket-drawer-transition {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .status-badge {
+            @apply px-2 py-0.5 rounded-full text-label-sm inline-flex items-center gap-1;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#bec6e0",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fcf8fa",
+                        "outline-variant": "#c6c6cd",
+                        "surface": "#fcf8fa",
+                        "surface-tint": "#565e74",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#271901",
+                        "on-surface": "#1b1b1d",
+                        "surface-dim": "#dcd9db",
+                        "outline": "#76777d",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "primary": "#000000",
+                        "secondary-fixed": "#dbe1ff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-on-surface": "#f3f0f2",
+                        "on-secondary-fixed": "#00174b",
+                        "on-background": "#1b1b1d",
+                        "surface-variant": "#e4e2e4",
+                        "on-primary-container": "#7c839b",
+                        "surface-container-high": "#eae7e9",
+                        "secondary-container": "#316bf3",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#303032",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface-bright": "#fcf8fa",
+                        "on-tertiary-container": "#98805d",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "primary-container": "#131b2e",
+                        "surface-container-low": "#f6f3f5",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary": "#0051d5",
+                        "tertiary": "#000000",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-secondary-container": "#fefcff",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "tertiary-container": "#271901",
+                        "tertiary-fixed": "#fcdeb5",
+                        "surface-container-highest": "#e4e2e4",
+                        "surface-container": "#f0edef",
+                        "on-tertiary-fixed-variant": "#574425"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "margin-desktop": "32px",
+                        "xs": "4px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "title-lg": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "title-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 overflow-y-auto bg-surface border-r border-outline-variant flex flex-col py-md z-40">
+<div class="px-md mb-xl flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">dataset</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface">BHEEX AI</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest opacity-60">Customer Ops Hub</p>
+</div>
+</div>
+<nav class="flex-1 px-sm space-y-1">
+<a class="flex items-center gap-3 px-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-label-md font-label-md">Conversations</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 rounded-lg text-secondary font-bold border-r-2 border-secondary bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+<span class="text-label-md font-label-md">Tickets</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">person_search</span>
+<span class="text-label-md font-label-md">Contacts</span>
+</a>
+<div class="pt-xl pb-sm px-md text-label-sm font-label-sm text-outline uppercase tracking-tighter">Performance</div>
+<a class="flex items-center gap-3 px-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">timer</span>
+<span class="text-label-md font-label-md">SLA</span>
+</a>
+<div class="pt-xl pb-sm px-md text-label-sm font-label-sm text-outline uppercase tracking-tighter">System</div>
+<a class="flex items-center gap-3 px-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="text-label-md font-label-md">Agents</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">settings_input_component</span>
+<span class="text-label-md font-label-md">Channels</span>
+</a>
+</nav>
+<div class="px-md mt-auto pt-md border-t border-outline-variant">
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-container-low cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center text-label-sm font-bold">JD</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-label-md font-bold truncate text-on-surface">James Doe</p>
+<p class="text-[10px] text-on-surface-variant truncate">Global Admin</p>
+</div>
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</div>
+</div>
+</aside>
+<!-- Top App Bar -->
+<header class="h-[72px] w-[calc(100%-280px)] ml-[280px] bg-surface sticky top-0 z-30 border-b border-outline-variant flex items-center justify-between px-lg">
+<div class="flex items-center gap-xl flex-1">
+<h2 class="text-headline-sm font-headline-sm text-on-surface font-bold">Tickets</h2>
+<div class="flex-1 max-w-xl">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all" placeholder="Search tickets, customers, or agents..." type="text"/>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1.5 rounded-lg border border-outline-variant">
+<div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+<span class="text-label-md text-on-surface font-medium">Channel Status</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface-variant relative transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<button class="bg-secondary text-on-secondary px-lg py-2 rounded-lg text-label-md font-bold hover:shadow-md transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                New Ticket
+            </button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[280px] w-[calc(100%-280px)] h-[calc(100vh-72px)] overflow-hidden flex flex-col bg-background">
+<!-- Filters Strip -->
+<section class="px-lg py-sm bg-surface flex items-center gap-md border-b border-outline-variant overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-2 pr-md border-r border-outline-variant">
+<span class="text-label-sm font-bold text-outline uppercase tracking-wider">Filters</span>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded text-[10px] font-bold">12 Total</span>
+</div>
+<div class="flex gap-2">
+<select class="h-8 pl-2 pr-8 bg-surface-container-low border border-outline-variant rounded text-label-md focus:ring-1 ring-secondary outline-none appearance-none">
+<option>Status: All</option>
+<option>New</option>
+<option>Open</option>
+<option>Pending</option>
+</select>
+<select class="h-8 pl-2 pr-8 bg-surface-container-low border border-outline-variant rounded text-label-md focus:ring-1 ring-secondary outline-none appearance-none">
+<option>Priority: All</option>
+<option>Urgent</option>
+<option>High</option>
+</select>
+<select class="h-8 pl-2 pr-8 bg-surface-container-low border border-outline-variant rounded text-label-md focus:ring-1 ring-secondary outline-none appearance-none">
+<option>Product: All</option>
+<option>Megaloto</option>
+<option>Quiniela</option>
+</select>
+<select class="h-8 pl-2 pr-8 bg-surface-container-low border border-outline-variant rounded text-label-md focus:ring-1 ring-secondary outline-none appearance-none">
+<option>Channel: All</option>
+<option>WhatsApp</option>
+<option>Email</option>
+<option>Live Chat</option>
+</select>
+</div>
+<button class="flex items-center gap-1 text-secondary text-label-md font-bold hover:underline px-2">
+<span class="material-symbols-outlined text-[18px]">filter_alt_off</span>
+                Clear
+            </button>
+<div class="ml-auto flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container-high text-outline">
+<span class="material-symbols-outlined text-[20px]">view_column</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container-high text-outline">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</div>
+</section>
+<!-- Data Table Container -->
+<section class="flex-1 overflow-auto bg-surface-container-lowest">
+<table class="w-full border-collapse text-left">
+<thead class="sticky top-0 bg-surface-container-high z-10">
+<tr>
+<th class="px-md py-3 text-label-sm font-label-sm text-on-surface-variant uppercase border-b border-outline-variant w-12">
+<input class="rounded-sm border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+</th>
+<th class="px-md py-3 text-label-sm font-label-sm text-on-surface-variant uppercase border-b border-outline-variant">Ticket #</th>
+<th class="px-md py-3 text-label-sm font-label-sm text-on-surface-variant uppercase border-b border-outline-variant">Customer</th>
+<th class="px-md py-3 text-label-sm font-label-sm text-on-surface-variant uppercase border-b border-outline-variant">Product</th>
+<th class="px-md py-3 text-label-sm font-label-sm text-on-surface-variant uppercase border-b border-outline-variant">Priority</th>
+<th class="px-md py-3 text-label-sm font-label-sm text-on-surface-variant uppercase border-b border-outline-variant">Status</th>
+<th class="px-md py-3 text-label-sm font-label-sm text-on-surface-variant uppercase border-b border-outline-variant">SLA</th>
+<th class="px-md py-3 text-label-sm font-label-sm text-on-surface-variant uppercase border-b border-outline-variant">Agent</th>
+<th class="px-md py-3 text-label-sm font-label-sm text-on-surface-variant uppercase border-b border-outline-variant">Date</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 (Urgent) -->
+<tr class="hover:bg-surface-container-low transition-colors group cursor-pointer" onclick="toggleDrawer(true)">
+<td class="px-md py-3"><input class="rounded-sm border-outline-variant text-secondary" type="checkbox"/></td>
+<td class="px-md py-3 text-body-sm font-bold text-secondary">#TK-8942</td>
+<td class="px-md py-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-[10px] font-bold">MC</div>
+<div>
+<p class="text-body-sm font-medium">Maria Cardozo</p>
+<p class="text-[11px] text-outline">m.cardozo@example.com</p>
+</div>
+</div>
+</td>
+<td class="px-md py-3"><span class="px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed rounded text-label-sm">Megaloto</span></td>
+<td class="px-md py-3">
+<span class="flex items-center gap-1 text-error font-bold text-label-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">error</span>
+                                Urgent
+                            </span>
+</td>
+<td class="px-md py-3"><span class="status-badge bg-error-container text-on-error-container">New</span></td>
+<td class="px-md py-3">
+<div class="flex flex-col gap-1">
+<span class="text-error font-bold text-label-sm">00:14:22</span>
+<div class="w-20 h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error w-[85%]"></div>
+</div>
+</div>
+</td>
+<td class="px-md py-3 text-body-sm text-outline italic text-label-sm">Unassigned</td>
+<td class="px-md py-3 text-body-sm text-on-surface-variant">2m ago</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group cursor-pointer" onclick="toggleDrawer(true)">
+<td class="px-md py-3"><input class="rounded-sm border-outline-variant text-secondary" type="checkbox"/></td>
+<td class="px-md py-3 text-body-sm font-bold text-secondary">#TK-8931</td>
+<td class="px-md py-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center text-[10px] font-bold">RH</div>
+<div>
+<p class="text-body-sm font-medium">Roberto Herrera</p>
+<p class="text-[11px] text-outline">+595 981 44... </p>
+</div>
+</div>
+</td>
+<td class="px-md py-3"><span class="px-2 py-0.5 bg-surface-variant text-on-surface-variant rounded text-label-sm">Quiniela</span></td>
+<td class="px-md py-3"><span class="text-on-surface-variant font-medium text-label-sm">Medium</span></td>
+<td class="px-md py-3"><span class="status-badge bg-secondary-container text-on-secondary-container">Open</span></td>
+<td class="px-md py-3"><span class="text-on-surface text-label-sm">04:12:00</span></td>
+<td class="px-md py-3">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[8px] font-bold">AI</div>
+<span class="text-body-sm font-medium">AI Agent Beta</span>
+</div>
+</td>
+<td class="px-md py-3 text-body-sm text-on-surface-variant">15m ago</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group cursor-pointer" onclick="toggleDrawer(true)">
+<td class="px-md py-3"><input class="rounded-sm border-outline-variant text-secondary" type="checkbox"/></td>
+<td class="px-md py-3 text-body-sm font-bold text-secondary">#TK-8920</td>
+<td class="px-md py-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-[10px] font-bold">SA</div>
+<div>
+<p class="text-body-sm font-medium">Sofia Amarilla</p>
+<p class="text-[11px] text-outline">s.amarilla@mail.com</p>
+</div>
+</div>
+</td>
+<td class="px-md py-3"><span class="px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed rounded text-label-sm">Megaloto</span></td>
+<td class="px-md py-3"><span class="text-orange-600 font-bold text-label-sm">High</span></td>
+<td class="px-md py-3"><span class="status-badge bg-orange-100 text-orange-800">Pending</span></td>
+<td class="px-md py-3"><span class="text-on-surface text-label-sm">01:45:10</span></td>
+<td class="px-md py-3 text-body-sm">Carlos Mendez</td>
+<td class="px-md py-3 text-body-sm text-on-surface-variant">1h ago</td>
+</tr>
+<!-- Repeat for Density -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-3"><input class="rounded-sm border-outline-variant text-secondary" type="checkbox"/></td>
+<td class="px-md py-3 text-body-sm font-bold text-secondary">#TK-8915</td>
+<td class="px-md py-3"><p class="text-body-sm font-medium">Juan Perez</p></td>
+<td class="px-md py-3"><span class="px-2 py-0.5 bg-surface-variant rounded text-label-sm">Quiniela</span></td>
+<td class="px-md py-3"><span class="text-on-surface-variant text-label-sm">Low</span></td>
+<td class="px-md py-3"><span class="status-badge bg-green-100 text-green-800">Solved</span></td>
+<td class="px-md py-3"><span class="text-green-600 font-bold text-label-sm">Met</span></td>
+<td class="px-md py-3 text-body-sm">Andrea Solis</td>
+<td class="px-md py-3 text-body-sm text-on-surface-variant">3h ago</td>
+</tr>
+<!-- Data Rows Filling -->
+<script>
+                        for(let i=0; i<15; i++) {
+                            document.write(`
+                                <tr class="hover:bg-surface-container-low transition-colors group cursor-pointer border-b border-outline-variant">
+                                    <td class="px-md py-3"><input type="checkbox" class="rounded-sm border-outline-variant text-secondary"></td>
+                                    <td class="px-md py-3 text-body-sm font-bold text-secondary">#TK-89${10-i}</td>
+                                    <td class="px-md py-3 text-body-sm">Bulk Customer ${i}</td>
+                                    <td class="px-md py-3"><span class="px-2 py-0.5 bg-surface-variant rounded text-label-sm">Megaloto</span></td>
+                                    <td class="px-md py-3"><span class="text-on-surface-variant text-label-sm">Low</span></td>
+                                    <td class="px-md py-3"><span class="status-badge bg-green-100 text-green-800">Solved</span></td>
+                                    <td class="px-md py-3"><span class="text-outline text-label-sm">--</span></td>
+                                    <td class="px-md py-3 text-body-sm">System</td>
+                                    <td class="px-md py-3 text-body-sm text-on-surface-variant">Today</td>
+                                </tr>
+                            `);
+                        }
+                    </script>
+</tbody>
+</table>
+</section>
+<!-- Pagination -->
+<footer class="h-14 px-lg bg-surface border-t border-outline-variant flex items-center justify-between">
+<p class="text-label-md text-on-surface-variant">Showing 1-20 of 142 tickets</p>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container text-on-surface-variant disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<div class="flex gap-1">
+<button class="w-8 h-8 rounded bg-primary text-on-primary text-label-md font-bold">1</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container-high text-label-md font-bold">2</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container-high text-label-md font-bold">3</button>
+<span class="px-2">...</span>
+<button class="w-8 h-8 rounded hover:bg-surface-container-high text-label-md font-bold">8</button>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</footer>
+</main>
+<!-- Side Drawer (Ticket Details) -->
+<div class="fixed top-0 right-0 h-screen w-[600px] bg-surface shadow-2xl z-50 ticket-drawer-transition translate-x-full border-l border-outline flex flex-col" id="ticketDrawer">
+<!-- Drawer Header -->
+<div class="h-[72px] px-lg border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
+<div class="flex items-center gap-3">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high" onclick="toggleDrawer(false)">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div>
+<h3 class="text-title-lg font-bold">#TK-8942</h3>
+<p class="text-label-sm text-outline">Created 12 minutes ago via WhatsApp</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="px-md py-1.5 rounded border border-outline-variant text-label-md font-bold hover:bg-surface-container">Internal Note</button>
+<button class="px-md py-1.5 rounded bg-secondary text-on-secondary text-label-md font-bold shadow-sm">Reply</button>
+</div>
+</div>
+<!-- Drawer Content -->
+<div class="flex-1 overflow-y-auto">
+<!-- Details Section -->
+<div class="p-lg space-y-lg">
+<section>
+<h4 class="text-label-sm font-bold text-outline uppercase tracking-wider mb-base">Summary</h4>
+<p class="text-body-md font-medium text-on-surface">Customer cannot redeem winning ticket from Megaloto drawing #442. Reporting "Invalid Code" error on terminal 4402.</p>
+</section>
+<!-- Status & Metadata Bento -->
+<div class="grid grid-cols-2 gap-md bg-surface-container-low p-md rounded-lg border border-outline-variant">
+<div>
+<span class="text-[10px] font-bold text-outline uppercase block mb-1">Customer</span>
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center text-[10px] font-bold">MC</div>
+<span class="text-body-sm font-bold">Maria Cardozo</span>
+</div>
+</div>
+<div>
+<span class="text-[10px] font-bold text-outline uppercase block mb-1">Priority</span>
+<span class="text-error font-bold text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">error</span> Urgent
+                        </span>
+</div>
+<div>
+<span class="text-[10px] font-bold text-outline uppercase block mb-1">Product</span>
+<span class="text-body-sm font-medium">Megaloto (Pre-paid)</span>
+</div>
+<div>
+<span class="text-[10px] font-bold text-outline uppercase block mb-1">Agent</span>
+<select class="text-body-sm bg-transparent border-none p-0 focus:ring-0 font-medium text-secondary">
+<option>Assign to Agent...</option>
+<option selected="">Carlos Mendez</option>
+<option>Andrea Solis</option>
+</select>
+</div>
+</div>
+<!-- Conversation Transcript -->
+<section>
+<div class="flex items-center justify-between mb-md">
+<h4 class="text-label-sm font-bold text-outline uppercase tracking-wider">Conversation Transcript</h4>
+<span class="text-[11px] text-green-600 font-bold">LIVE SESSION</span>
+</div>
+<div class="space-y-md border-l-2 border-outline-variant pl-md ml-xs">
+<div class="relative">
+<p class="text-[11px] font-bold text-outline mb-xs">Maria Cardozo • 12:44 PM</p>
+<div class="bg-surface-container-high p-md rounded-lg rounded-tl-none inline-block max-w-[90%]">
+<p class="text-body-sm text-on-surface">Hola, tengo un problema con mi ticket de Megaloto. El sistema dice que el código no es válido pero yo lo compré ayer.</p>
+</div>
+</div>
+<div class="relative">
+<p class="text-[11px] font-bold text-outline mb-xs">BHEEX AI (Bot) • 12:44 PM</p>
+<div class="bg-secondary-container p-md rounded-lg rounded-tl-none inline-block max-w-[90%] text-on-secondary-container">
+<p class="text-body-sm">Entiendo, Maria. Por favor, ¿podrías enviarme una foto del ticket o el número de terminal donde intentaste cobrar?</p>
+</div>
+</div>
+<div class="relative">
+<p class="text-[11px] font-bold text-outline mb-xs">Maria Cardozo • 12:45 PM</p>
+<div class="bg-surface-container-high p-md rounded-lg rounded-tl-none inline-block max-w-[90%]">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-outline-variant rounded flex items-center justify-center relative overflow-hidden">
+<img class="w-full h-full object-cover grayscale opacity-50" data-alt="A close up detailed photograph of a lotto ticket with clear black printed text on aged thermal paper. The image is shot in a professional documentary style with sharp focus on the barcode and serial numbers against a neutral corporate background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6r9h-PFU5XSnX985aQbkQZo0Q-3hGvxu7i7r198_Q-YUqUIe0siMZegmE75U8Z55F4rG7uYksuWor-uSKk-BVfHs1LYlTpdLY8rU839dsEwwNTxrA5bv_z2MdvGr4j2N94_SyTaYotZLnURH8fuXfyKuz_czA6n9r31ZoEBwRSo_eHR3QZOjmLgFYHlj6yyUpmp3kpVzRenu2qnAmheYippcNIwSAvw2TwTA8qwE0Uc9iIYsXWZ7aq5Zv-eg0swk3KFfctceOZwk"/>
+<span class="absolute text-[10px] font-bold text-white shadow-sm">IMG</span>
+</div>
+<p class="text-body-sm">Terminal 4402, shopping Mariscal. El código es 884-221-00.</p>
+</div>
+</div>
+</div>
+<div class="bg-tertiary-container/10 p-sm rounded border border-tertiary-container/20 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container text-[18px]">smart_toy</span>
+<span class="text-[11px] font-bold text-on-tertiary-container">AI detected high frustration. Transferred to human queue.</span>
+</div>
+</div>
+</section>
+<!-- Audit History -->
+<section>
+<h4 class="text-label-sm font-bold text-outline uppercase tracking-wider mb-md">Audit History</h4>
+<div class="space-y-sm">
+<div class="flex items-start gap-3">
+<div class="w-1.5 h-1.5 rounded-full bg-outline mt-1.5"></div>
+<p class="text-[12px] text-on-surface-variant"><span class="font-bold">Ticket Created</span> via WhatsApp channel <span class="text-outline text-[11px]">12:44 PM</span></p>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-1.5 h-1.5 rounded-full bg-outline mt-1.5"></div>
+<p class="text-[12px] text-on-surface-variant"><span class="font-bold">Priority set to URGENT</span> by AI Sentiment Engine <span class="text-outline text-[11px]">12:45 PM</span></p>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-1.5 h-1.5 rounded-full bg-outline mt-1.5"></div>
+<p class="text-[12px] text-on-surface-variant"><span class="font-bold">Transferred to Support Tier 2</span> queue <span class="text-outline text-[11px]">12:46 PM</span></p>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Drawer Footer (Quick Reply) -->
+<div class="p-lg border-t border-outline-variant bg-surface">
+<div class="flex flex-col gap-2">
+<div class="flex gap-2 mb-1">
+<button class="bg-surface-container-high px-2 py-1 rounded text-[10px] font-bold text-outline hover:text-secondary">Template: Apology</button>
+<button class="bg-surface-container-high px-2 py-1 rounded text-[10px] font-bold text-outline hover:text-secondary">Template: Validating</button>
+</div>
+<div class="relative">
+<textarea class="w-full min-h-[80px] p-md bg-surface-container-low border border-outline-variant rounded-lg text-body-sm focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary resize-none" placeholder="Type a public reply..."></textarea>
+<div class="absolute bottom-2 right-2 flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded text-outline hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded text-outline hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-[20px]">sentiment_satisfied</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-2">
+<input class="rounded-sm border-outline-variant text-secondary" id="closeOnSend" type="checkbox"/>
+<label class="text-label-sm text-outline" for="closeOnSend">Submit and Solve</label>
+</div>
+<button class="bg-secondary text-on-secondary px-xl py-2 rounded-lg text-label-md font-bold">Send Reply</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Background Overlay for Drawer -->
+<div class="fixed inset-0 bg-black/20 backdrop-blur-[1px] z-40 hidden opacity-0 transition-opacity duration-300" id="overlay" onclick="toggleDrawer(false)"></div>
+<script>
+        function toggleDrawer(open) {
+            const drawer = document.getElementById('ticketDrawer');
+            const overlay = document.getElementById('overlay');
+            
+            if (open) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.add('opacity-100'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.remove('opacity-100');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // Search Bar Micro-interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BHEEX AI - Integrations Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#bec6e0",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#fcf8fa",
+                    "outline-variant": "#c6c6cd",
+                    "surface": "#fcf8fa",
+                    "surface-tint": "#565e74",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#271901",
+                    "on-surface": "#1b1b1d",
+                    "surface-dim": "#dcd9db",
+                    "outline": "#76777d",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "primary": "#000000",
+                    "secondary-fixed": "#dbe1ff",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#dae2fd",
+                    "inverse-on-surface": "#f3f0f2",
+                    "on-secondary-fixed": "#00174b",
+                    "on-background": "#1b1b1d",
+                    "surface-variant": "#e4e2e4",
+                    "on-primary-container": "#7c839b",
+                    "surface-container-high": "#eae7e9",
+                    "secondary-container": "#316bf3",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#303032",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "surface-bright": "#fcf8fa",
+                    "on-tertiary-container": "#98805d",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "primary-container": "#131b2e",
+                    "surface-container-low": "#f6f3f5",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#131b2e",
+                    "secondary": "#0051d5",
+                    "tertiary": "#000000",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-secondary-container": "#fefcff",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#45464d",
+                    "tertiary-container": "#271901",
+                    "tertiary-fixed": "#fcdeb5",
+                    "surface-container-highest": "#e4e2e4",
+                    "surface-container": "#f0edef",
+                    "on-tertiary-fixed-variant": "#574425"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "margin-mobile": "16px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "margin-desktop": "32px",
+                    "xs": "4px",
+                    "base": "4px",
+                    "gutter": "16px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+        .integration-card:hover { transform: translateY(-2px); transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Side Navigation Shell -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 overflow-y-auto bg-surface dark:bg-surface-dim border-r border-outline-variant dark:border-outline flex flex-col py-md z-[60]">
+<div class="px-lg mb-xl">
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface-variant">BHEEX AI</h1>
+<p class="text-label-md font-label-md text-on-surface-variant">Customer Ops Hub</p>
+</div>
+<nav class="flex-1 space-y-xs px-sm">
+<a class="flex items-center gap-md px-md py-sm rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors text-on-surface-variant dark:text-surface-variant" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors text-on-surface-variant dark:text-surface-variant" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-label-md font-label-md">Conversations</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors text-on-surface-variant dark:text-surface-variant" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+<div class="pt-md pb-xs px-md">
+<span class="text-[10px] uppercase tracking-widest font-bold text-outline">Configuration</span>
+</div>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-secondary dark:text-secondary-fixed-dim font-bold border-r-2 border-secondary dark:border-secondary-fixed-dim bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">extension</span>
+<span class="text-label-md font-label-md">Integrations</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors text-on-surface-variant dark:text-surface-variant" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-label-md font-label-md">Users</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors text-on-surface-variant dark:text-surface-variant" href="#">
+<span class="material-symbols-outlined">settings_input_component</span>
+<span class="text-label-md font-label-md">Channels</span>
+</a>
+</nav>
+<div class="mt-auto px-md pt-xl border-t border-outline-variant">
+<div class="flex items-center gap-sm px-sm py-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-xs">AP</div>
+<div class="overflow-hidden">
+<p class="text-label-sm font-bold truncate">Admin User</p>
+<p class="text-[10px] text-outline truncate">admin@bheex.ai</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="h-[72px] w-full sticky top-0 z-50 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex items-center justify-between px-lg">
+<div class="flex items-center gap-xl">
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface">Integrations</h2>
+<div class="flex items-center gap-sm bg-surface-container-low px-md py-xs rounded-full border border-outline-variant">
+<div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+<span class="text-label-md font-label-md text-on-surface-variant">System Health: 99.8%</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-lg">
+<span class="material-symbols-outlined text-[20px] text-outline">search</span>
+<input class="bg-transparent border-none outline-none text-body-sm w-48 focus:ring-0" placeholder="Search integrations..." type="text"/>
+</div>
+<button class="p-sm rounded-lg hover:bg-surface-container-low transition-opacity">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-sm rounded-lg hover:bg-surface-container-low transition-opacity">
+<span class="material-symbols-outlined text-on-surface-variant">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-xs"></div>
+<button class="flex items-center gap-sm px-md py-sm bg-primary text-on-primary rounded-lg text-label-md font-bold hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Connect New
+                </button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-xl flex-1 bg-[#F8FAFC]">
+<!-- Quick Stats/Health Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg mb-xl">
+<div class="bg-white p-lg rounded-xl border border-[#E2E8F0] flex flex-col gap-xs">
+<span class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Active Links</span>
+<div class="flex items-baseline gap-sm">
+<span class="text-display-lg font-display-lg">12</span>
+<span class="text-green-600 text-label-md font-bold">+2 this month</span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl border border-[#E2E8F0] flex flex-col gap-xs">
+<span class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Sync Success Rate</span>
+<div class="flex items-baseline gap-sm">
+<span class="text-display-lg font-display-lg text-secondary">99.4%</span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl border border-[#E2E8F0] flex flex-col gap-xs">
+<span class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Total API Calls</span>
+<div class="flex items-baseline gap-sm">
+<span class="text-display-lg font-display-lg">1.2M</span>
+<span class="text-outline text-label-md">/24h</span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl border border-[#E2E8F0] flex flex-col gap-xs">
+<span class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Critical Alerts</span>
+<div class="flex items-baseline gap-sm">
+<span class="text-display-lg font-display-lg text-error">1</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid of Integrations -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Zendesk -->
+<div class="integration-card bg-white rounded-xl border border-[#E2E8F0] overflow-hidden flex flex-col shadow-sm">
+<div class="p-lg flex-1">
+<div class="flex justify-between items-start mb-lg">
+<div class="w-12 h-12 rounded-lg bg-emerald-50 flex items-center justify-center p-2">
+<img alt="Zendesk Logo" class="w-full h-full object-contain" data-alt="The official minimalist Zendesk logo featuring a geometric 'Z' in a vibrant emerald green. The logo is centered in a clean, brightly lit modern SaaS integration card with soft diffuse shadows and a high-key professional background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz2H6UDwI6jeAAWCGEBdMkCAVeijB2UlmmY2F1uGs3FpciUMV_kI_2Mxej46FcWgSfwPaAmPWRG46PxM_PJMeDxBBnmij4wm7PB6EQ08uqjUGTmWd72sG0YekbIQTi_yXTrgW3cFu7iwI57KWFu9h6kWLbfee_a0I3jfWwWD2t6qtnQDgMnzTLNNT5DN7mt_8_DNv-L8mZgunbMTmuhyojuhr79d7USFhXhWHn0rJzpZl8x6YASDxU9iJeSTmBEQ2O_N3G4b4esCc"/>
+</div>
+<div class="px-md py-xs rounded-full bg-green-100 text-green-700 text-label-sm font-bold flex items-center gap-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                Connected
+                            </div>
+</div>
+<h3 class="text-title-lg font-title-lg mb-xs">Zendesk</h3>
+<p class="text-body-sm text-on-surface-variant mb-md">Sync tickets, customer profiles, and support history directly into BHEEX AI.</p>
+<div class="space-y-sm">
+<div class="flex justify-between text-body-sm">
+<span class="text-outline">Last Sync</span>
+<span class="font-medium">2 mins ago</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-outline">Sync Mode</span>
+<span class="font-medium">Bi-directional</span>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-[#E2E8F0] flex justify-between items-center">
+<span class="text-[10px] text-outline uppercase font-bold tracking-tighter">Key: *****...4920</span>
+<button class="px-md py-xs bg-white border border-[#E2E8F0] rounded-lg text-label-md font-bold hover:bg-surface-container transition-colors">Configure</button>
+</div>
+</div>
+<!-- WhatsApp Business -->
+<div class="integration-card bg-white rounded-xl border border-[#E2E8F0] overflow-hidden flex flex-col shadow-sm">
+<div class="p-lg flex-1">
+<div class="flex justify-between items-start mb-lg">
+<div class="w-12 h-12 rounded-lg bg-green-50 flex items-center justify-center p-2">
+<span class="material-symbols-outlined text-green-600 text-4xl">chat</span>
+</div>
+<div class="px-md py-xs rounded-full bg-green-100 text-green-700 text-label-sm font-bold flex items-center gap-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                Connected
+                            </div>
+</div>
+<h3 class="text-title-lg font-title-lg mb-xs">WhatsApp Business</h3>
+<p class="text-body-sm text-on-surface-variant mb-md">Handle incoming messages and automated notifications via WhatsApp Business API.</p>
+<div class="space-y-sm">
+<div class="flex justify-between text-body-sm">
+<span class="text-outline">Last Sync</span>
+<span class="font-medium">Real-time</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-outline">Active Sessions</span>
+<span class="font-medium">1,429</span>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-[#E2E8F0] flex justify-between items-center">
+<span class="text-[10px] text-outline uppercase font-bold tracking-tighter">ID: WA_88201_LIVE</span>
+<button class="px-md py-xs bg-white border border-[#E2E8F0] rounded-lg text-label-md font-bold hover:bg-surface-container transition-colors">Configure</button>
+</div>
+</div>
+<!-- Instagram Direct -->
+<div class="integration-card bg-white rounded-xl border border-[#E2E8F0] overflow-hidden flex flex-col shadow-sm">
+<div class="p-lg flex-1">
+<div class="flex justify-between items-start mb-lg">
+<div class="w-12 h-12 rounded-lg bg-pink-50 flex items-center justify-center p-2 text-pink-600">
+<span class="material-symbols-outlined text-4xl">photo_camera</span>
+</div>
+<div class="px-md py-xs rounded-full bg-amber-100 text-amber-700 text-label-sm font-bold flex items-center gap-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                Pending
+                            </div>
+</div>
+<h3 class="text-title-lg font-title-lg mb-xs">Instagram Direct</h3>
+<p class="text-body-sm text-on-surface-variant mb-md">Manage comments and direct messages from your business Instagram profile.</p>
+<div class="space-y-sm">
+<div class="flex justify-between text-body-sm text-error font-medium italic">
+<span>Awaiting permission approval from Meta.</span>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-[#E2E8F0] flex justify-between items-center">
+<span class="text-[10px] text-outline uppercase font-bold tracking-tighter">ID: INSTA_AUTH_01</span>
+<button class="px-md py-xs bg-secondary text-on-secondary rounded-lg text-label-md font-bold hover:opacity-90 transition-colors">Authorize</button>
+</div>
+</div>
+<!-- Web Chat -->
+<div class="integration-card bg-white rounded-xl border border-[#E2E8F0] overflow-hidden flex flex-col shadow-sm">
+<div class="p-lg flex-1">
+<div class="flex justify-between items-start mb-lg">
+<div class="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center p-2 text-blue-600">
+<span class="material-symbols-outlined text-4xl">web</span>
+</div>
+<div class="px-md py-xs rounded-full bg-green-100 text-green-700 text-label-sm font-bold flex items-center gap-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                Connected
+                            </div>
+</div>
+<h3 class="text-title-lg font-title-lg mb-xs">Web Chat Widget</h3>
+<p class="text-body-sm text-on-surface-variant mb-md">Embeddable customer support widget for your website and landing pages.</p>
+<div class="space-y-sm">
+<div class="flex justify-between text-body-sm">
+<span class="text-outline">Active URL</span>
+<span class="font-medium">apostala.py/*</span>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-[#E2E8F0] flex justify-between items-center">
+<span class="text-[10px] text-outline uppercase font-bold tracking-tighter">Script: v2.1.4</span>
+<button class="px-md py-xs bg-white border border-[#E2E8F0] rounded-lg text-label-md font-bold hover:bg-surface-container transition-colors">Configure</button>
+</div>
+</div>
+<!-- Megaloto API -->
+<div class="integration-card bg-white rounded-xl border border-[#E2E8F0] overflow-hidden flex flex-col shadow-sm border-l-4 border-l-error">
+<div class="p-lg flex-1">
+<div class="flex justify-between items-start mb-lg">
+<div class="w-12 h-12 rounded-lg bg-gray-50 flex items-center justify-center p-2">
+<span class="material-symbols-outlined text-4xl text-on-surface">api</span>
+</div>
+<div class="px-md py-xs rounded-full bg-red-100 text-red-700 text-label-sm font-bold flex items-center gap-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                Error
+                            </div>
+</div>
+<h3 class="text-title-lg font-title-lg mb-xs">Megaloto API</h3>
+<p class="text-body-sm text-on-surface-variant mb-md">Custom integration for real-time betting results and user wallet verification.</p>
+<div class="space-y-sm">
+<div class="flex justify-between text-body-sm">
+<span class="text-outline">Status Code</span>
+<span class="font-bold text-error">503 Service Unavailable</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-outline">Last Success</span>
+<span class="font-medium">14h ago</span>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-error-container border-t border-[#E2E8F0] flex justify-between items-center">
+<span class="text-[10px] text-on-error-container uppercase font-bold tracking-tighter">ERR_CONN_TIMEOUT</span>
+<button class="px-md py-xs bg-white border border-error text-error rounded-lg text-label-md font-bold hover:bg-error-container transition-colors">Retry Connection</button>
+</div>
+</div>
+<!-- Quiniela API -->
+<div class="integration-card bg-white rounded-xl border border-[#E2E8F0] overflow-hidden flex flex-col shadow-sm">
+<div class="p-lg flex-1">
+<div class="flex justify-between items-start mb-lg">
+<div class="w-12 h-12 rounded-lg bg-gray-50 flex items-center justify-center p-2">
+<span class="material-symbols-outlined text-4xl text-on-surface">dns</span>
+</div>
+<div class="px-md py-xs rounded-full bg-green-100 text-green-700 text-label-sm font-bold flex items-center gap-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                Connected
+                            </div>
+</div>
+<h3 class="text-title-lg font-title-lg mb-xs">Quiniela API</h3>
+<p class="text-body-sm text-on-surface-variant mb-md">Backend data bridge for regional lottery results and ticket verification flows.</p>
+<div class="space-y-sm">
+<div class="flex justify-between text-body-sm">
+<span class="text-outline">Latency</span>
+<span class="font-medium">42ms</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-outline">Rate Limit</span>
+<span class="font-medium">92% Remaining</span>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-[#E2E8F0] flex justify-between items-center">
+<span class="text-[10px] text-outline uppercase font-bold tracking-tighter">Endpoint: /v3/production</span>
+<button class="px-md py-xs bg-white border border-[#E2E8F0] rounded-lg text-label-md font-bold hover:bg-surface-container transition-colors">Configure</button>
+</div>
+</div>
+</div>
+<!-- Footer Message -->
+<div class="mt-xl flex flex-col md:flex-row items-center justify-between gap-md p-lg bg-surface-container rounded-xl border border-outline-variant">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div>
+<p class="text-title-md font-bold">Looking for something else?</p>
+<p class="text-body-sm text-on-surface-variant">Our engineering team can build custom webhooks for your proprietary stack.</p>
+</div>
+</div>
+<button class="px-xl py-sm bg-white border border-outline rounded-lg text-label-md font-bold hover:bg-surface transition-colors">
+                    Request Custom Integration
+                </button>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions for cards
+        document.querySelectorAll('.integration-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('shadow-md');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('shadow-md');
+            });
+        });
+    </script>
+</body></html>

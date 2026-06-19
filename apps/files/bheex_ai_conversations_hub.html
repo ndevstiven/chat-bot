@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BHEEX AI - Conversations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Load Theme Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "primary-fixed-dim": "#bec6e0",
+                    "tertiary-fixed": "#fcdeb5",
+                    "inverse-on-surface": "#f3f0f2",
+                    "surface-container": "#f0edef",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "surface-container-high": "#eae7e9",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#dcd9db",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "surface-container-low": "#f6f3f5",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#dae2fd",
+                    "on-secondary-container": "#fefcff",
+                    "on-tertiary-fixed": "#271901",
+                    "outline": "#76777d",
+                    "background": "#fcf8fa",
+                    "surface-container-highest": "#e4e2e4",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#7c839b",
+                    "on-background": "#1b1b1d",
+                    "surface": "#fcf8fa",
+                    "surface-bright": "#fcf8fa",
+                    "on-tertiary-container": "#98805d",
+                    "on-secondary-fixed": "#00174b",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "tertiary": "#000000",
+                    "surface-variant": "#e4e2e4",
+                    "surface-tint": "#565e74",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#bec6e0",
+                    "secondary": "#0051d5",
+                    "secondary-container": "#316bf3",
+                    "primary": "#000000",
+                    "tertiary-container": "#271901",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#131b2e",
+                    "outline-variant": "#c6c6cd",
+                    "primary-container": "#131b2e",
+                    "on-surface-variant": "#45464d",
+                    "on-surface": "#1b1b1d",
+                    "inverse-surface": "#303032",
+                    "secondary-fixed": "#dbe1ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "md": "16px",
+                    "gutter": "16px",
+                    "container-max": "1440px",
+                    "lg": "24px",
+                    "base": "4px",
+                    "sm": "8px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "title-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-lg": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        /* Custom scrollbar for clean dashboard feel */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #cbd5e1;
+        }
+        .message-bubble-agent {
+            border-radius: 12px 12px 0px 12px;
+        }
+        .message-bubble-user {
+            border-radius: 12px 12px 12px 0px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface overflow-hidden">
+<!-- Shared SideNavBar -->
+<nav class="w-[280px] h-screen fixed left-0 top-0 overflow-y-auto bg-surface dark:bg-surface-dim border-r border-outline-variant dark:border-outline flex flex-col py-md z-[60]">
+<div class="px-md mb-xl">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-primary">hexagon</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface-variant leading-none">BHEEX AI</h1>
+<p class="text-label-sm text-on-surface-variant">Customer Ops Hub</p>
+</div>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<!-- Active Tab: Conversations -->
+<a class="flex items-center gap-md px-md py-sm transition-colors hover:bg-surface-container dark:hover:bg-surface-container-high group" href="#">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary">dashboard</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-colors bg-surface-container-low border-r-2 border-secondary scale-[0.99] transition-transform" href="#">
+<span class="material-symbols-outlined text-secondary">forum</span>
+<span class="text-label-md font-label-md text-secondary font-bold">Conversations</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-colors hover:bg-surface-container dark:hover:bg-surface-container-high group" href="#">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary">confirmation_number</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Tickets</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-colors hover:bg-surface-container dark:hover:bg-surface-container-high group" href="#">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary">person_search</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Contacts</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-colors hover:bg-surface-container dark:hover:bg-surface-container-high group" href="#">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary">analytics</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Reports</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-colors hover:bg-surface-container dark:hover:bg-surface-container-high group" href="#">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary">smart_toy</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Agents</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-colors hover:bg-surface-container dark:hover:bg-surface-container-high group" href="#">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary">extension</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Integrations</span>
+</a>
+</div>
+<div class="mt-auto px-md py-md border-t border-outline-variant">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-sm">person</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-label-md font-bold truncate">Operator 01</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Online</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">settings</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<main class="ml-[280px] h-screen flex flex-col">
+<!-- Shared TopAppBar -->
+<header class="h-[72px] sticky top-0 z-50 bg-surface dark:bg-surface-dim border-b border-outline-variant flex items-center justify-between px-lg">
+<div class="flex items-center gap-xl">
+<h2 class="text-title-lg font-black text-on-surface">Conversations</h2>
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-md">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm focus:ring-1 focus:ring-secondary focus:border-secondary outline-none transition-all" placeholder="Search conversations..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="flex items-center gap-sm px-3 py-1.5 rounded-lg border border-outline-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-md">domain</span>
+<span class="text-label-md">Tenant: Paraguay_Ops</span>
+</button>
+<div class="h-6 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-sm">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-label-md font-medium">WhatsApp: Active</span>
+</div>
+<div class="flex items-center gap-2 ml-4">
+<span class="material-symbols-outlined p-2 hover:bg-surface-container rounded-full cursor-pointer text-on-surface-variant">notifications</span>
+<span class="material-symbols-outlined p-2 hover:bg-surface-container rounded-full cursor-pointer text-on-surface-variant">help_outline</span>
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ33uAghY7hMvqNQuz8DjUGe8X6EPzlMlWriGQpDakAEHQEjIUITlIQlY37cwzjGWvwGcIM6EgmwIgNCo3FqMURkjGlPSxkFdQo6q9AOUi9sVhVY5BtR2xtrJ0TIVhi4MjbtKSMAsRCVhVk1Y5STGFmlxUZATUQN-0xh4R3OOEiHbQRlgd6lbFKsLrAyTyoJCe7BQJXbeiDcfup56rx3gALBlR2T8yu2KGLHd6-cOtDRlALvgl6couYFvaxSztt96zsJLwYsrSVEs"/>
+</div>
+</div>
+</header>
+<!-- 3-Column Layout -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Col 1: Filtered Conversation List (350px) -->
+<section class="w-[350px] border-r border-outline-variant bg-white flex flex-col">
+<div class="p-md space-y-sm">
+<div class="flex items-center justify-between mb-sm">
+<span class="text-label-md font-bold uppercase tracking-wider text-on-surface-variant">Inboxes</span>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full text-[10px] font-bold">12 NEW</span>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 text-label-sm font-bold bg-secondary text-on-secondary rounded-lg">Mine</button>
+<button class="flex-1 py-1.5 text-label-sm font-bold text-on-surface-variant hover:bg-surface-container-low rounded-lg border border-outline-variant transition-colors">Unassigned</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-low rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto divide-y divide-outline-variant/50">
+<!-- Convo Item 1 -->
+<div class="p-md bg-secondary-fixed/10 border-l-4 border-secondary cursor-pointer hover:bg-secondary-fixed/20 transition-colors">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-body-md font-bold text-on-surface">Carlos Mendoza</h4>
+<span class="text-[10px] text-on-surface-variant">2m ago</span>
+</div>
+<div class="flex items-center gap-xs mb-2">
+<span class="material-symbols-outlined text-[14px] text-green-600" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span class="text-label-sm text-green-700">WhatsApp</span>
+<span class="mx-1 text-outline-variant">•</span>
+<span class="text-label-sm text-error font-bold">High Priority</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">"Hola, tengo un problema con mi jugada de Megaloto de ayer. No se acreditó el premio..."</p>
+</div>
+<!-- Convo Item 2 -->
+<div class="p-md cursor-pointer hover:bg-surface-container-low transition-colors">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-body-md font-bold text-on-surface">Lucía Ferreiro</h4>
+<span class="text-[10px] text-on-surface-variant">15m ago</span>
+</div>
+<div class="flex items-center gap-xs mb-2">
+<span class="material-symbols-outlined text-[14px] text-blue-500" style="font-variation-settings: 'FILL' 1;">mail</span>
+<span class="text-label-sm text-blue-600">Email</span>
+<span class="mx-1 text-outline-variant">•</span>
+<span class="text-label-sm text-on-surface-variant">General Query</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-1">"How can I reset my password for the Quiniela app?"</p>
+</div>
+<!-- Convo Item 3 -->
+<div class="p-md cursor-pointer hover:bg-surface-container-low transition-colors opacity-80">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-body-md font-bold text-on-surface">Miguel Angel</h4>
+<span class="text-[10px] text-on-surface-variant">1h ago</span>
+</div>
+<div class="flex items-center gap-xs mb-2">
+<span class="material-symbols-outlined text-[14px] text-purple-500" style="font-variation-settings: 'FILL' 1;">sms</span>
+<span class="text-label-sm text-purple-600">SMS</span>
+<span class="mx-1 text-outline-variant">•</span>
+<span class="text-label-sm text-on-surface-variant">SLA 4h</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-1">Ticket #4492 closed. Thanks for the help.</p>
+</div>
+</div>
+</section>
+<!-- Col 2: Chat Interface (Flex) -->
+<section class="flex-1 flex flex-col bg-surface-container-low">
+<!-- Chat Header -->
+<div class="h-16 bg-white border-b border-outline-variant flex items-center justify-between px-md shadow-sm">
+<div class="flex items-center gap-md">
+<div class="relative">
+<img alt="Carlos Mendoza" class="w-10 h-10 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4NUgIc5ma9ZrS-y9JWmnfV0lrS68sgyoPPcY7MbOQgLwHJlxnPesVsrxivJRkZBRK5iZxorgGQ4IEL7HmoEp_iUUctUmhSPhOtzIgV80EhlmFEmwwPW4oNlWItdOV9nLLyK4BXVTRuas_pqmZk5QeVsHjJW9ZlK4tyljZiq7N1GlzYgtuOsu6lieY_TmjUKM5-FYgbJwbjB0vI0-sSafWaUE3oJwsZNWLb2UWv6JQFXYQaAjtf2FHqUPyOH_uU0BVKI9rvMsYqXg"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+</div>
+<div>
+<h3 class="text-title-md font-bold text-on-surface">Carlos Mendoza</h3>
+<p class="text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-green-500">verified</span>
+                                Verified Customer • Asuncion, PY
+                            </p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="px-4 py-2 rounded-lg border border-outline-variant text-label-md font-bold hover:bg-surface-container transition-colors">Close Convo</button>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary text-label-md font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">sync_alt</span>
+                            Transfer
+                        </button>
+</div>
+</div>
+<!-- Messages Area -->
+<div class="flex-1 overflow-y-auto p-xl space-y-lg flex flex-col">
+<div class="flex justify-center">
+<span class="text-[10px] uppercase font-bold text-outline tracking-widest bg-surface-variant/30 px-3 py-1 rounded-full">Conversation Started Yesterday</span>
+</div>
+<!-- User Message -->
+<div class="flex flex-col items-start max-w-[70%]">
+<div class="message-bubble-user bg-white border border-outline-variant p-md shadow-sm">
+<p class="text-body-md text-on-surface leading-relaxed">Hola, buenas tardes. Ayer realicé una jugada de Megaloto y el sistema me cobró pero no aparece el ticket en mi historial. ¿Me pueden ayudar?</p>
+</div>
+<span class="text-[10px] mt-1 text-on-surface-variant ml-2">16:42 • WhatsApp</span>
+</div>
+<!-- Internal Note -->
+<div class="flex justify-center">
+<div class="bg-amber-50 border border-amber-200 rounded-lg p-sm flex items-start gap-sm max-w-[90%]">
+<span class="material-symbols-outlined text-amber-600 text-md">note</span>
+<p class="text-label-sm text-amber-900 italic">"Agent Note: Customer has a history of payment lag. Checking Megaloto API v2..." - System</p>
+</div>
+</div>
+<!-- Agent Message -->
+<div class="flex flex-col items-end self-end max-w-[70%]">
+<div class="message-bubble-agent bg-secondary text-on-secondary p-md shadow-sm">
+<p class="text-body-md leading-relaxed">¡Hola Carlos! Lamento el inconveniente. Estoy verificando los logs de transacciones de ayer para el sorteo de Megaloto. ¿Podrías confirmarme el monto exacto?</p>
+</div>
+<span class="text-[10px] mt-1 text-on-surface-variant mr-2">16:45 • Sent by You</span>
+</div>
+<!-- User Message -->
+<div class="flex flex-col items-start max-w-[70%]">
+<div class="message-bubble-user bg-white border border-outline-variant p-md shadow-sm">
+<p class="text-body-md text-on-surface leading-relaxed">Fueron 25.000 Gs. a las 19:30 aproximadamente.</p>
+</div>
+<span class="text-[10px] mt-1 text-on-surface-variant ml-2">16:48 • WhatsApp</span>
+</div>
+</div>
+<!-- AI-Powered Composer -->
+<div class="p-md bg-white border-t border-outline-variant">
+<!-- AI Suggestions Bar -->
+<div class="flex gap-sm mb-md overflow-x-auto pb-2 no-scrollbar">
+<div class="flex items-center gap-xs bg-secondary-fixed/30 border border-secondary/20 px-3 py-1.5 rounded-full shrink-0 cursor-pointer hover:bg-secondary-fixed/50 transition-colors group">
+<span class="material-symbols-outlined text-sm text-secondary animate-pulse" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-label-sm font-bold text-secondary">Verify Payment</span>
+</div>
+<div class="flex items-center gap-xs bg-surface-container px-3 py-1.5 rounded-full shrink-0 cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">description</span>
+<span class="text-label-sm text-on-surface-variant">Refund Policy Template</span>
+</div>
+<div class="flex items-center gap-xs bg-surface-container px-3 py-1.5 rounded-full shrink-0 cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">history_edu</span>
+<span class="text-label-sm text-on-surface-variant">Request Proof of Play</span>
+</div>
+</div>
+<div class="border border-outline-variant rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-secondary/20 focus-within:border-secondary transition-all">
+<div class="bg-surface-container-lowest flex items-center px-md py-1 border-b border-outline-variant/30">
+<button class="text-label-sm font-bold text-secondary border-b-2 border-secondary px-2 py-1.5">Reply</button>
+<button class="text-label-sm font-bold text-on-surface-variant px-2 py-1.5 hover:text-secondary">Note</button>
+<div class="ml-auto flex items-center gap-2">
+<span class="material-symbols-outlined text-md text-on-surface-variant cursor-pointer p-1 rounded-md hover:bg-surface-container">attach_file</span>
+<span class="material-symbols-outlined text-md text-on-surface-variant cursor-pointer p-1 rounded-md hover:bg-surface-container">mood</span>
+</div>
+</div>
+<textarea class="w-full border-none focus:ring-0 text-body-md p-md resize-none" placeholder="Type a message or use '/' for templates..." rows="3"></textarea>
+<div class="p-md flex items-center justify-between bg-surface-container-lowest">
+<p class="text-[11px] text-on-surface-variant">Press <kbd class="px-1 border rounded bg-surface-container-low">Cmd</kbd> + <kbd class="px-1 border rounded bg-surface-container-low">Enter</kbd> to send</p>
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-lg font-bold text-label-md flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+                                Send Message
+                                <span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Col 3: Context Panel (420px) -->
+<section class="w-[420px] bg-white border-l border-outline-variant overflow-y-auto">
+<div class="p-xl space-y-xl">
+<!-- Customer Profile Header -->
+<div class="text-center">
+<div class="relative inline-block">
+<img alt="Carlos Profile" class="w-24 h-24 rounded-2xl border-2 border-outline-variant mx-auto mb-4 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiHmnALBC8H3owYAxtruHa7YS4Vo-0aBBsGvDGZI3oIGrj5voHIoQXqX0kPf16IbgEO3Gbxi3ziFtw-OOUUfRmExZX9fC-caKTAa37DVwy2sHFvxT-uqHLud0bdRvbd8uUMgD0TFm7aKbJdkVZEgx3S45EGRqh2k-IyEhcLTtaCDeqnbsVbIvrW_PxPFXNXBa_R09RWeqElPItQHfKjMF73P5cCqy-1rjv4d2TJSkgvgrZ7NIK2EvrCUUior5kyOWP7VNHYZF2htk"/>
+<div class="absolute -bottom-1 -right-1 bg-green-500 text-white p-1 rounded-full border-2 border-white">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<h4 class="text-headline-md font-bold text-on-surface">Carlos Mendoza</h4>
+<p class="text-body-sm text-on-surface-variant mb-4">c.mendoza88@gmail.com</p>
+<div class="flex justify-center gap-2">
+<span class="px-3 py-1 bg-green-100 text-green-700 text-[11px] font-black rounded-full uppercase">VIP Member</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant text-[11px] font-black rounded-full uppercase">KYC Verified</span>
+</div>
+</div>
+<div class="h-[1px] bg-outline-variant"></div>
+<!-- Products Section -->
+<div class="space-y-md">
+<h5 class="text-label-md font-bold uppercase tracking-widest text-on-surface-variant">Active Products</h5>
+<div class="grid grid-cols-2 gap-sm">
+<div class="p-md bg-surface-container-low border border-outline-variant rounded-xl flex flex-col items-center gap-2 text-center">
+<span class="material-symbols-outlined text-secondary text-xl">casino</span>
+<p class="text-label-md font-bold">Megaloto</p>
+<p class="text-[10px] text-on-surface-variant">Last Play: 2d ago</p>
+</div>
+<div class="p-md bg-surface-container-low border border-outline-variant rounded-xl flex flex-col items-center gap-2 text-center">
+<span class="material-symbols-outlined text-orange-500 text-xl">confirmation_number</span>
+<p class="text-label-md font-bold">Quiniela</p>
+<p class="text-[10px] text-on-surface-variant">Active Subscription</p>
+</div>
+</div>
+</div>
+<!-- Related Tickets -->
+<div class="space-y-md">
+<div class="flex items-center justify-between">
+<h5 class="text-label-md font-bold uppercase tracking-widest text-on-surface-variant">Open Tickets</h5>
+<span class="text-label-sm text-secondary font-bold cursor-pointer">View All</span>
+</div>
+<div class="space-y-sm">
+<div class="p-md bg-error-container/20 border border-error/10 rounded-xl">
+<div class="flex justify-between mb-2">
+<span class="text-label-sm font-black text-error">#T-4492</span>
+<span class="text-[10px] font-bold text-on-surface-variant">URGENT</span>
+</div>
+<p class="text-body-sm font-bold text-on-surface mb-1 truncate">Payment Refusal - MegaLoto</p>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<img class="w-5 h-5 rounded-full border border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcTevUKxMaIvhMtEN9iWvFagy2A_rk4ArkFLkG4uFJu11xOqzISiqit4eBMpnNyCbxHI63OpthCY9w4XQOpq_ukE0eUvzALpeR4XslODc7UhKfYm4FBFm8Ln2ssfQD4AwCIeZQiqtCmeuom0lIAUU-FIL7QXZxMKrUhZENbC0R5hZBi0wflQfCniETs5UyoZybRiWAKHWrTszeQax0BtbPMrtyDvHhi1UhqnXAPn5XDjZBkcUT37_XrxEHIAv_HMwmEmk7hJJc44U"/>
+<div class="w-5 h-5 rounded-full bg-surface-variant border border-white flex items-center justify-center text-[8px]">+1</div>
+</div>
+<span class="text-[10px] text-on-surface-variant italic">Updated 2h ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Customer History -->
+<div class="space-y-md pb-xl">
+<h5 class="text-label-md font-bold uppercase tracking-widest text-on-surface-variant">Recent History</h5>
+<div class="space-y-sm">
+<div class="flex gap-md">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-secondary ring-4 ring-secondary/10"></div>
+<div class="w-[1px] h-12 bg-outline-variant my-1"></div>
+</div>
+<div>
+<p class="text-body-sm font-bold">Inquiry: Payment Issue</p>
+<p class="text-[11px] text-on-surface-variant">WhatsApp • Today, 16:40</p>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+<div class="w-[1px] h-12 bg-outline-variant my-1"></div>
+</div>
+<div>
+<p class="text-body-sm font-bold">Prize Withdrawal</p>
+<p class="text-[11px] text-on-surface-variant">Bank Transfer • 2 days ago</p>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+</div>
+<div>
+<p class="text-body-sm font-bold">Account Verification (KYC)</p>
+<p class="text-[11px] text-on-surface-variant">Identity Panel • 5 days ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Micro-interaction JS -->
+<script>
+        // Tab interaction handling logic for visual feedback
+        document.querySelectorAll('nav a').forEach(item => {
+            item.addEventListener('click', (e) => {
+                // In a real app, this would route
+                console.log(`Navigating to ${e.currentTarget.innerText}`);
+            });
+        });
+
+        // Chat scroll to bottom (simulated)
+        const messagesArea = document.querySelector('.flex-1.overflow-y-auto.p-xl');
+        if (messagesArea) {
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        }
+    </script>
+</body></html>

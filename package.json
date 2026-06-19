@@ -1,0 +1,20 @@
+{
+  "name": "avyro-saas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SaaS de atencion al cliente por WhatsApp para empresas de juegos de suerte y azar.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

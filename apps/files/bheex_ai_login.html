@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | BHEEX AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#dec29a",
+            "primary-fixed-dim": "#bec6e0",
+            "tertiary-fixed": "#fcdeb5",
+            "inverse-on-surface": "#f3f0f2",
+            "surface-container": "#f0edef",
+            "on-tertiary-fixed-variant": "#574425",
+            "surface-container-high": "#eae7e9",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "surface-dim": "#dcd9db",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-container-low": "#f6f3f5",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#dae2fd",
+            "on-secondary-container": "#fefcff",
+            "on-tertiary-fixed": "#271901",
+            "outline": "#76777d",
+            "background": "#fcf8fa",
+            "surface-container-highest": "#e4e2e4",
+            "on-primary-fixed-variant": "#3f465c",
+            "on-primary": "#ffffff",
+            "error": "#ba1a1a",
+            "on-primary-container": "#7c839b",
+            "on-background": "#1b1b1d",
+            "surface": "#fcf8fa",
+            "surface-bright": "#fcf8fa",
+            "on-tertiary-container": "#98805d",
+            "on-secondary-fixed": "#00174b",
+            "on-secondary-fixed-variant": "#003ea8",
+            "tertiary": "#000000",
+            "surface-variant": "#e4e2e4",
+            "surface-tint": "#565e74",
+            "on-error": "#ffffff",
+            "inverse-primary": "#bec6e0",
+            "secondary": "#0051d5",
+            "secondary-container": "#316bf3",
+            "primary": "#000000",
+            "tertiary-container": "#271901",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#131b2e",
+            "outline-variant": "#c6c6cd",
+            "primary-container": "#131b2e",
+            "on-surface-variant": "#45464d",
+            "on-surface": "#1b1b1d",
+            "inverse-surface": "#303032",
+            "secondary-fixed": "#dbe1ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "xl": "32px",
+            "margin-mobile": "16px",
+            "margin-desktop": "32px",
+            "md": "16px",
+            "gutter": "16px",
+            "container-max": "1440px",
+            "lg": "24px",
+            "base": "4px",
+            "sm": "8px",
+            "xs": "4px"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "display-lg": ["Inter"],
+            "title-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "title-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+            "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}],
+            "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "title-lg": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fcf8fa;
+    }
+    .custom-shadow {
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex">
+<!-- Left Column (45%): Branding & Visuals -->
+<section class="hidden lg:flex lg:w-[45%] bg-primary-container relative overflow-hidden flex-col p-xl">
+<!-- Atmospheric Background Element -->
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+
+</div>
+<!-- Branding -->
+<div class="relative z-10 mb-auto">
+<div class="flex items-center gap-sm">
+<img alt="BHEEX AI Logo" class="h-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoueLW4YQh4_lUtaOiIUtq-odjgAN09bej1YOKY4TzzqqenRtJK6DhbLw39y_2arSKCFCCtVO7FgkNEKqGcoDPAZx3G2l1mWn4IL62InNYlhTbX7jLwwsI2aLO6SBoY2pHy2QKYG-0D7eTlwB65cFqObhJ-vgsIudbfOriD6XIH-SkkrIgNFX7rRDWbOmTShA6HCjrhsWIjQUln1Euxpm7g1o4oSMp_p8p6hUQMrz0jpWeA-IDKnBZRE4D9fQzjgJKF-hg1nlCcN0"/>
+<span class="font-headline-md text-headline-md text-surface-bright tracking-tight">BHEEX AI</span>
+</div>
+</div>
+<!-- AI Illustration Space -->
+<div class="relative z-10 flex-grow flex items-center justify-center py-xl">
+<div class="w-full max-w-md relative group">
+<div class="absolute -inset-4 bg-secondary/20 blur-3xl rounded-full opacity-50 group-hover:opacity-80 transition-opacity"></div>
+<img alt="AI Automation Illustration" class="relative z-10 w-full h-auto drop-shadow-2xl rounded-xl border border-white/5" data-alt="A futuristic and sophisticated 3D digital illustration of a neural network core glowing with soft blue and orange light. The central sphere is surrounded by floating data fragments and translucent interface panels that represent omnichannel communication. The lighting is moody and high-contrast, reflecting a professional enterprise AI environment with a palette of deep navy and vibrant orange highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8XnizMlbWkI7I29NpK4wIWgCCF4EV131Uk8Vp99qaOdUTWvfYnG44hQiGwiE7opyXYcTXVpd6Qj0ZnTgCpr8IZ7h4sqywJWkNYSALwOBfzGgUTmle2Tn9_JSCz3yTq5R7EXp9Z1Gf404nuz0tXk0biCloDD_GQZVmRpBrakUYcgw9elAAOLj53KmG5CmBJALW_NMq-TR9wn2zOoyPYe-WJGXgZ9Jb3TSlY3Wa9XFCx2miWjDF-Am1pKBgZmTk_Ug4Xn8TKOXE3tE"/>
+</div>
+</div>
+<!-- Benefits / Feature Highlights -->
+<div class="relative z-10 grid grid-cols-2 gap-md mt-auto">
+<div class="p-md bg-white/5 backdrop-blur-md rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-secondary-fixed mb-sm" style="font-variation-settings: 'FILL' 1;">hub</span>
+<h3 class="font-title-md text-title-md text-surface-bright mb-xs">Omnichannel</h3>
+<p class="font-body-sm text-body-sm text-on-primary-container">Unified messaging across every customer channel.</p>
+</div>
+<div class="p-md bg-white/5 backdrop-blur-md rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-secondary-fixed mb-sm" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<h3 class="font-title-md text-title-md text-surface-bright mb-xs">Smart IA</h3>
+<p class="font-body-sm text-body-sm text-on-primary-container">Context-aware intelligence for complex queries.</p>
+</div>
+<div class="p-md bg-white/5 backdrop-blur-md rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-secondary-fixed mb-sm" style="font-variation-settings: 'FILL' 1;">auto_mode</span>
+<h3 class="font-title-md text-title-md text-surface-bright mb-xs">Automation</h3>
+<p class="font-body-sm text-body-sm text-on-primary-container">Seamless workflows that scale with your growth.</p>
+</div>
+<div class="p-md bg-white/5 backdrop-blur-md rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-secondary-fixed mb-sm" style="font-variation-settings: 'FILL' 1;">integration_instructions</span>
+<h3 class="font-title-md text-title-md text-surface-bright mb-xs">Zendesk</h3>
+<p class="font-body-sm text-body-sm text-on-primary-container">Deep integration with your existing CRM tools.</p>
+</div>
+</div>
+</section>
+<!-- Right Column (55%): Login Card -->
+<main class="w-full lg:w-[55%] flex items-center justify-center bg-surface p-md">
+<!-- Mobile Header (Visible only on mobile) -->
+<div class="lg:hidden absolute top-xl left-xl right-xl flex items-center justify-between">
+<img alt="BHEEX AI Logo" class="h-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoueLW4YQh4_lUtaOiIUtq-odjgAN09bej1YOKY4TzzqqenRtJK6DhbLw39y_2arSKCFCCtVO7FgkNEKqGcoDPAZx3G2l1mWn4IL62InNYlhTbX7jLwwsI2aLO6SBoY2pHy2QKYG-0D7eTlwB65cFqObhJ-vgsIudbfOriD6XIH-SkkrIgNFX7rRDWbOmTShA6HCjrhsWIjQUln1Euxpm7g1o4oSMp_p8p6hUQMrz0jpWeA-IDKnBZRE4D9fQzjgJKF-hg1nlCcN0"/>
+</div>
+<!-- Login Card -->
+<div class="w-full max-w-[450px] p-xl bg-white border border-outline-variant rounded-lg custom-shadow">
+<div class="mb-xl">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-xs">Welcome Back</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Sign in to manage your customer operations hub.</p>
+</div>
+<form class="space-y-lg" onsubmit="event.preventDefault();">
+<!-- Email Input -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="email">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-secondary transition-colors">mail</span>
+<input class="w-full h-[40px] pl-10 pr-md bg-white border border-outline-variant rounded focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all font-body-md text-body-md outline-none" id="email" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="password">Password</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-secondary transition-colors">lock</span>
+<input class="w-full h-[40px] pl-10 pr-10 bg-white border border-outline-variant rounded focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all font-body-md text-body-md outline-none" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-sm cursor-pointer group">
+<div class="relative flex items-center">
+<input class="peer h-4 w-4 rounded border-outline-variant text-secondary focus:ring-secondary/20 transition-all" type="checkbox"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant group-hover:text-on-surface transition-colors">Remember Me</span>
+</label>
+<a class="font-label-md text-label-md text-secondary hover:text-secondary-container transition-colors" href="#">Recover Password</a>
+</div>
+<!-- Submit Button -->
+<button class="w-full h-[48px] bg-secondary text-on-secondary font-title-md text-title-md rounded hover:bg-secondary-container active:scale-[0.98] transition-all flex items-center justify-center gap-sm" type="submit">
+          Sign In
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</form>
+<!-- Footer / SSO -->
+<div class="mt-xl pt-xl border-t border-outline-variant">
+<p class="text-center font-label-md text-label-md text-on-surface-variant mb-lg uppercase tracking-widest">Or Continue With</p>
+<div class="grid grid-cols-2 gap-md">
+<button class="h-[40px] border border-outline-variant rounded flex items-center justify-center gap-sm hover:bg-surface-container-low transition-colors group">
+<img alt="Google" class="h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU4K0UCmaOiBNuxonP6WMBicZBKkwHsxx5j_g2ul6-HnTJnRUwSawyzS2JGlvWL0N49akCcJwAomMa7FQSGhOSm_oJoKd5UyzwB7v2SuMqOIrLc3P7owSv8vcQ-5R5fd4WvCn7NH1DPlRBJhLVE6Ad84NtetDj-W2rR3AlJkZKqYvmjW1FCVvIHcqnq1BwuphL4ST-9BYeJTJkf-qsS3hv62xAHkx4on2ZbRr50oiVMFauYyyQNgCbnYv03TbV4Cu90D0cbhgjoac"/>
+<span class="font-label-md text-label-md text-on-surface">Google</span>
+</button>
+<button class="h-[40px] border border-outline-variant rounded flex items-center justify-center gap-sm hover:bg-surface-container-low transition-colors group">
+<span class="material-symbols-outlined text-on-surface">hub</span>
+<span class="font-label-md text-label-md text-on-surface">Zendesk</span>
+</button>
+</div>
+</div>
+<div class="mt-xl text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Don't have an account? 
+          <a class="text-secondary font-bold hover:underline" href="#">Contact Sales</a>
+</p>
+</div>
+</div>
+<!-- Small Footer -->
+<div class="absolute bottom-md text-center">
+<p class="font-label-sm text-label-sm text-outline">© 2024 BHEEX AI. All Rights Reserved. <span class="mx-xs">|</span> Privacy Policy</p>
+</div>
+</main>
+<script>
+    // Micro-interactions and focus states
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('focus', () => {
+        input.parentElement.classList.add('ring-2', 'ring-secondary/20');
+      });
+      input.addEventListener('blur', () => {
+        input.parentElement.classList.remove('ring-2', 'ring-secondary/20');
+      });
+    });
+
+    // Simple password visibility toggle
+    const togglePass = document.querySelector('button[type="button"]');
+    const passInput = document.getElementById('password');
+    if (togglePass && passInput) {
+      togglePass.addEventListener('click', () => {
+        const type = passInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passInput.setAttribute('type', type);
+        togglePass.querySelector('span').textContent = type === 'password' ? 'visibility' : 'visibility_off';
+      });
+    }
+  </script>
+</body></html>

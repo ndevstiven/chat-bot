@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Audit Log | BHEEX AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        
+        /* Drawer animation */
+        #audit-drawer { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .drawer-open { transform: translateX(0) !important; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#bec6e0",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fcf8fa",
+                        "outline-variant": "#c6c6cd",
+                        "surface": "#fcf8fa",
+                        "surface-tint": "#565e74",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#271901",
+                        "on-surface": "#1b1b1d",
+                        "surface-dim": "#dcd9db",
+                        "outline": "#76777d",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "primary": "#000000",
+                        "secondary-fixed": "#dbe1ff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-on-surface": "#f3f0f2",
+                        "on-secondary-fixed": "#00174b",
+                        "on-background": "#1b1b1d",
+                        "surface-variant": "#e4e2e4",
+                        "on-primary-container": "#7c839b",
+                        "surface-container-high": "#eae7e9",
+                        "secondary-container": "#316bf3",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#303032",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface-bright": "#fcf8fa",
+                        "on-tertiary-container": "#98805d",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "primary-container": "#131b2e",
+                        "surface-container-low": "#f6f3f5",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary": "#0051d5",
+                        "tertiary": "#000000",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-secondary-container": "#fefcff",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "tertiary-container": "#271901",
+                        "tertiary-fixed": "#fcdeb5",
+                        "surface-container-highest": "#e4e2e4",
+                        "surface-container": "#f0edef",
+                        "on-tertiary-fixed-variant": "#574425"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "margin-desktop": "32px",
+                        "xs": "4px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"], "label-sm": ["Inter"], "body-sm": ["Inter"], "title-lg": ["Inter"], "body-md": ["Inter"], "headline-lg": ["Inter"], "title-md": ["Inter"], "headline-md": ["Inter"], "display-lg": ["Inter"], "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "title-lg": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "title-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="bg-surface dark:bg-surface-dim w-[280px] h-screen fixed left-0 top-0 overflow-y-auto border-r border-outline-variant dark:border-outline flex flex-col py-md z-40">
+<div class="px-lg mb-xl">
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface-variant">BHEEX AI</h1>
+<p class="text-label-md font-label-md text-on-surface-variant">Customer Ops Hub</p>
+</div>
+<nav class="flex-1 space-y-xs px-sm">
+<!-- Nav Items -->
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-label-md font-label-md">Conversations</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="text-label-md font-label-md">Tickets</span>
+</a>
+<!-- Active Tab: Audit -->
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-secondary dark:text-secondary-fixed-dim font-bold border-r-2 border-secondary dark:border-secondary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors scale-[0.99] transition-transform" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="text-label-md font-label-md">Audit</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="text-label-md font-label-md">Permissions</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">extension</span>
+<span class="text-label-md font-label-md">Integrations</span>
+</a>
+</nav>
+<div class="mt-auto px-md">
+<div class="p-md bg-surface-container rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-title-md">
+                    JD
+                </div>
+<div>
+<p class="text-label-md font-bold text-on-surface">John Doe</p>
+<p class="text-[10px] text-on-surface-variant">Global Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Top App Bar -->
+<header class="bg-surface dark:bg-surface-dim h-[72px] w-[calc(100%-280px)] ml-[280px] sticky top-0 z-30 border-b border-outline-variant dark:border-outline flex items-center justify-between px-lg">
+<div class="flex items-center gap-xl">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant rounded-lg w-96 text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all" placeholder="Search audit events..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="flex items-center gap-sm px-md py-xs bg-surface-container-highest rounded-lg border border-outline-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-md">domain</span>
+<span class="text-label-md font-bold">Main Tenant</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<button class="p-sm hover:bg-surface-container-low rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-sm hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] p-xl max-w-7xl mx-auto min-h-screen">
+<div class="flex flex-col gap-xl">
+<!-- Page Header & Filters -->
+<section class="flex flex-col gap-lg">
+<div class="flex items-end justify-between">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-primary">System Audit Log</h2>
+<p class="text-body-md text-on-surface-variant">Comprehensive activity tracking for security and accountability compliance.</p>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center gap-sm px-lg py-md bg-primary text-on-primary rounded-lg font-bold hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">download</span>
+<span class="text-label-md">Export CSV</span>
+</button>
+</div>
+</div>
+<!-- Filter Bar -->
+<div class="p-md bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-wrap items-center gap-lg">
+<div class="flex items-center gap-md">
+<span class="text-label-md font-bold text-on-surface-variant">DATE RANGE</span>
+<div class="flex items-center gap-xs px-md py-sm bg-white border border-outline-variant rounded-lg text-body-sm cursor-pointer hover:border-secondary transition-colors">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span>Oct 24, 2023 - Oct 31, 2023</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<span class="text-label-md font-bold text-on-surface-variant">USER</span>
+<select class="px-md py-sm bg-white border border-outline-variant rounded-lg text-body-sm focus:border-secondary outline-none min-w-[160px]">
+<option>All Users</option>
+<option>Admin Team</option>
+<option>Integration Bots</option>
+</select>
+</div>
+<div class="flex items-center gap-md">
+<span class="text-label-md font-bold text-on-surface-variant">MODULE</span>
+<select class="px-md py-sm bg-white border border-outline-variant rounded-lg text-body-sm focus:border-secondary outline-none min-w-[160px]">
+<option>All Modules</option>
+<option>IAM (Security)</option>
+<option>Workflows</option>
+<option>Billing</option>
+</select>
+</div>
+<button class="ml-auto text-secondary text-label-md font-bold hover:underline">Clear all filters</button>
+</div>
+</section>
+<!-- Audit Table -->
+<section class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-lg py-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider">Timestamp</th>
+<th class="px-lg py-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider">User</th>
+<th class="px-lg py-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider">Action</th>
+<th class="px-lg py-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider">Entity</th>
+<th class="px-lg py-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider">Tenant</th>
+<th class="px-lg py-md w-10"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors cursor-pointer group" onclick="openAuditDetail('AUD-92811')">
+<td class="px-lg py-md text-body-sm text-on-surface font-mono">2023-10-31 14:22:05</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<img class="w-8 h-8 rounded-full border border-outline-variant" data-alt="Close up professional portrait of a male system administrator in a high-tech office environment. The lighting is soft and natural, emphasizing clarity and reliability. He wears a neutral charcoal sweater, set against a blurred background of modern server rack lights and sleek glass partitions. The mood is focused and corporate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMeNKOR6fCdmp-d9YA9hu4K6GTJlEIkOjJ-o7oHlysP8LWUC1YgjOxbGL1kHh-UPPMJZn554SFkAnZpAJ-FYgye8nfWdpj_p0Jmf_mVkztrC6wGu6BOC7yytiPoL6zQmA_S_suBScqv8ZozvH5ailWfEmIcNdxFDaM13Z1Uupo5ecPtYPqpLQmUrCXAcMjfJS7jvXkXNgziFvA_i_nlJdKv9hL_W7ISA0qjgG9JJhoGKXsoC5dakn0d-zd9mZer4Bdv5PQwTjSuS0"/>
+<div>
+<p class="text-body-sm font-bold">marcus.v@bheex.ai</p>
+<p class="text-[10px] text-on-surface-variant">192.168.1.45</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-md py-xs bg-error-container text-on-error-container rounded-full text-[11px] font-bold">Deleted Flow</span>
+</td>
+<td class="px-lg py-md text-body-sm text-on-surface-variant italic">ID: flw_09x22_prod</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">apartment</span>
+<span class="text-body-sm">Global Operations</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors cursor-pointer group" onclick="openAuditDetail('AUD-92812')">
+<td class="px-lg py-md text-body-sm text-on-surface font-mono">2023-10-31 13:05:12</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<img class="w-8 h-8 rounded-full border border-outline-variant" data-alt="Detailed professional headshot of a female security officer in a bright, modern corporate setting. She is wearing a white business shirt, exuding confidence and expertise. The background is a clean, minimal office with soft blue and grey tones. The lighting is bright and professional, creating an atmosphere of safety and accountability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIDRnJsqBnC8J6DkgclpE5On8gJkTHSg9QcpWp0QmyHWOU31wivpsIOcw_FT-gVnMPrdPNO5tn7T8yxH8eDRtUZlZBWvDwEtlC0Lx7YVDsAnWq8Tj1HVkh4z-xFKW1DAzVSZ4iDkqlk5VC-BuofbjRydRtq3gHdjlf0GAn1L0SHtqDvGb93BY-EAQxpP9JvfyEU3qIWqMOZc8PgYUJ27AAPORM7xh3lVUNR7Nmj7dUIZiCvhGPAM2TySDAJqQJij130-1-YzOu6Tg"/>
+<div>
+<p class="text-body-sm font-bold">sarah.j@bheex.ai</p>
+<p class="text-[10px] text-on-surface-variant">10.0.4.112</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-md py-xs bg-secondary-container/10 text-secondary rounded-full text-[11px] font-bold">Updated Permission</span>
+</td>
+<td class="px-lg py-md text-body-sm text-on-surface-variant italic">User Role: Tier 2 Agent</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">apartment</span>
+<span class="text-body-sm">Global Operations</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors cursor-pointer group" onclick="openAuditDetail('AUD-92813')">
+<td class="px-lg py-md text-body-sm text-on-surface font-mono">2023-10-31 12:44:59</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-md text-on-surface-variant">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-md">smart_toy</span>
+</div>
+<div>
+<p class="text-body-sm font-bold">system.bot</p>
+<p class="text-[10px]">Internal Runtime</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-md py-xs bg-surface-container-highest text-on-surface-variant rounded-full text-[11px] font-bold">API Key Rotated</span>
+</td>
+<td class="px-lg py-md text-body-sm text-on-surface-variant italic">Module: Integrations</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">apartment</span>
+<span class="text-body-sm">Main Tenant</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-lowest transition-colors cursor-pointer group" onclick="openAuditDetail('AUD-92814')">
+<td class="px-lg py-md text-body-sm text-on-surface font-mono">2023-10-31 10:15:33</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<img class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A sharp, professional portrait of a senior executive in a minimalist corporate environment. The person is dressed in a tailored navy suit, symbolizing leadership and authority. The background consists of geometric architectural elements with cool light-mode lighting. The aesthetic is clean, professional, and high-contrast, matching an enterprise-level dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBE3XdgJx29zWQ6eYmY4J-WXwOA3TTZ2cUZwFJiKS8y9aHrcBaEQgrxF4hTSqIA5sj2SWvEncLM3eYMf2bjFc13fQ81WI5cLT8oJqReqToYdZTl-yauvOtTqkQfv_3dPxuAu9F1-zX6zthmXZk3uNRakNs9cS9443r0FjtRySVfzfsiyk7h2QVc4j2osnNmauzZK4d6Wiw0pLK7fItLCcX2ohk2Q5_P9aie2HO3BLARmhbktPDnmCIThF10watROQBsq--88c4Lt7o"/>
+<div>
+<p class="text-body-sm font-bold">david.k@bheex.ai</p>
+<p class="text-[10px] text-on-surface-variant">172.16.0.21</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-md py-xs bg-secondary-container/10 text-secondary rounded-full text-[11px] font-bold">Knowledge Base Published</span>
+</td>
+<td class="px-lg py-md text-body-sm text-on-surface-variant italic">KB_Manual_v2.4</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">apartment</span>
+<span class="text-body-sm">Main Tenant</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="px-lg py-md border-t border-outline-variant flex items-center justify-between">
+<p class="text-label-md text-on-surface-variant">Showing 1-4 of 1,240 entries</p>
+<div class="flex gap-xs">
+<button class="p-sm hover:bg-surface-container-low rounded-lg transition-colors border border-outline-variant">
+<span class="material-symbols-outlined text-md">chevron_left</span>
+</button>
+<button class="px-md py-sm bg-surface-container-highest rounded-lg text-label-md font-bold">1</button>
+<button class="px-md py-sm hover:bg-surface-container-low rounded-lg text-label-md">2</button>
+<button class="px-md py-sm hover:bg-surface-container-low rounded-lg text-label-md">3</button>
+<button class="p-sm hover:bg-surface-container-low rounded-lg transition-colors border border-outline-variant">
+<span class="material-symbols-outlined text-md">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Side Panel / Drawer for JSON Metadata -->
+<div class="fixed inset-0 bg-primary/20 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 z-50" id="audit-drawer-backdrop" onclick="closeAuditDetail()"></div>
+<aside class="fixed top-0 right-0 h-full w-[480px] bg-white border-l border-outline-variant z-[60] translate-x-full flex flex-col shadow-2xl" id="audit-drawer">
+<div class="p-lg border-b border-outline-variant flex items-center justify-between">
+<div>
+<h3 class="text-title-lg font-title-lg" id="drawer-title">Event Metadata</h3>
+<p class="text-label-sm text-on-surface-variant" id="drawer-id">Loading...</p>
+</div>
+<button class="p-sm hover:bg-surface-container-low rounded-full" onclick="closeAuditDetail()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-lg custom-scrollbar">
+<div class="mb-xl">
+<h4 class="text-label-md font-bold text-on-surface-variant mb-md uppercase">Action Summary</h4>
+<div class="p-md bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="grid grid-cols-2 gap-md">
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant">ORIGIN IP</p>
+<p class="text-body-sm font-mono" id="drawer-ip">192.168.1.45</p>
+</div>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant">USER AGENT</p>
+<p class="text-body-sm truncate" title="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)">Mozilla/5.0 (Macintosh...)</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mb-xl">
+<div class="flex items-center justify-between mb-md">
+<h4 class="text-label-md font-bold text-on-surface-variant uppercase">Change Payload (JSON)</h4>
+<button class="text-secondary text-label-sm font-bold flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+                        Copy
+                    </button>
+</div>
+<div class="p-md bg-[#0F172A] rounded-lg text-[#38BDF8] font-mono text-[13px] leading-relaxed overflow-x-auto">
+<pre id="json-container">{
+  "action": "DELETED_FLOW",
+  "actor": {
+    "id": "usr_9921",
+    "email": "marcus.v@bheex.ai",
+    "role": "SYSTEM_ADMIN"
+  },
+  "entity": {
+    "type": "WORKFLOW",
+    "id": "flw_09x22_prod",
+    "name": "Customer Re-engagement V2"
+  },
+  "previous_state": {
+    "status": "active",
+    "nodes_count": 14,
+    "last_modified": "2023-10-15T09:00:00Z"
+  },
+  "metadata": {
+    "request_id": "req_88721aba92",
+    "trace_id": "tx_0192bc"
+  }
+}</pre>
+</div>
+</div>
+<div>
+<h4 class="text-label-md font-bold text-on-surface-variant mb-md uppercase">Security Score</h4>
+<div class="flex items-center gap-md p-md bg-secondary-container/10 border border-secondary/20 rounded-lg">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+<div>
+<p class="text-body-sm font-bold text-secondary">Authenticated via SSO</p>
+<p class="text-[11px] text-on-surface-variant">Session validated with 2FA (TOTP)</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-lg border-t border-outline-variant bg-surface-container-low">
+<button class="w-full py-md bg-white border border-outline-variant text-on-surface text-label-md font-bold rounded-lg hover:bg-surface-container-lowest transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-md">flag</span>
+                Report Suspicious Activity
+            </button>
+</div>
+</aside>
+<script>
+        function openAuditDetail(id) {
+            const drawer = document.getElementById('audit-drawer');
+            const backdrop = document.getElementById('audit-drawer-backdrop');
+            const drawerId = document.getElementById('drawer-id');
+            
+            drawerId.innerText = 'Log ID: ' + id;
+            
+            // Add animation classes
+            drawer.classList.add('drawer-open');
+            backdrop.classList.remove('pointer-events-none');
+            backdrop.classList.add('opacity-100');
+        }
+
+        function closeAuditDetail() {
+            const drawer = document.getElementById('audit-drawer');
+            const backdrop = document.getElementById('audit-drawer-backdrop');
+            
+            drawer.classList.remove('drawer-open');
+            backdrop.classList.add('pointer-events-none');
+            backdrop.classList.remove('opacity-100');
+        }
+
+        // Search bar micro-interaction
+        document.querySelector('input[type="text"]').addEventListener('focus', function() {
+            this.parentElement.classList.add('scale-[1.02]');
+        });
+        document.querySelector('input[type="text"]').addEventListener('blur', function() {
+            this.parentElement.classList.remove('scale-[1.02]');
+        });
+    </script>
+</body></html>
